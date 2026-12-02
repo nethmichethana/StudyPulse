@@ -1,0 +1,263 @@
+
+import React, { useState } from 'react';
+import {
+  View,
+  Text,
+  TextInput,
+  Pressable,
+  StyleSheet,
+  StatusBar,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+} from 'react-native';
+import { Link } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+export default function LoginScreen() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <StatusBar barStyle="dark-content" backgroundColor="#F8FAFC" />
+
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        <ScrollView
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          {/* Logo */}
+          <View style={styles.logoContainer}>
+            <View style={styles.logoIcon}>
+              <Text style={styles.logoEmoji}>📚</Text>
+            </View>
+
+            <Text style={styles.logo}>
+              Study<Text style={styles.logoBlue}>Pulse.</Text>
+            </Text>
+
+            <Text style={styles.tagline}>
+              Your Academic Companion
+            </Text>
+          </View>
+
+          {/* Welcome */}
+          <View style={styles.welcome}>
+            <Text style={styles.title}>Welcome Back!</Text>
+            <Text style={styles.subtitle}>
+              Login to continue your learning journey.
+            </Text>
+          </View>
+
+          {/* Email */}
+          <View style={styles.inputGroup}>
+            <Text style={styles.label}>Email Address</Text>
+
+            <TextInput
+              style={styles.input}
+              placeholder="Enter your email"
+              placeholderTextColor="#94A3B8"
+              value={email}
+              onChangeText={setEmail}
+              keyboardType="email-address"
+              autoCapitalize="none"
+            />
+          </View>
+
+          {/* Password */}
+          <View style={styles.inputGroup}>
+            <Text style={styles.label}>Password</Text>
+
+            <View style={styles.passwordContainer}>
+              <TextInput
+                style={styles.passwordInput}
+                placeholder="Enter your password"
+                placeholderTextColor="#94A3B8"
+                value={password}
+                onChangeText={setPassword}
+                secureTextEntry={!showPassword}
+              />
+
+              <Pressable
+                onPress={() => setShowPassword(!showPassword)}
+              >
+                <Text style={styles.showPassword}>
+                  {showPassword ? 'Hide' : 'Show'}
+                </Text>
+              </Pressable>
+            </View>
+          </View>
+
+          {/* Forgot Password */}
+          <Pressable style={styles.forgotContainer}>
+            <Text style={styles.forgotText}>Forgot Password?</Text>
+          </Pressable>
+
+          {/* Login Button */}
+          <Pressable style={styles.loginButton}>
+            <Text style={styles.loginButtonText}>Login</Text>
+          </Pressable>
+
+          {/* Register Link */}
+          <View style={styles.registerContainer}>
+            <Text style={styles.registerText}>
+              Don't have an account?{' '}
+            </Text>
+
+            <Link href="/(auth)/register" asChild>
+              <Pressable>
+                <Text style={styles.registerLink}>Register</Text>
+              </Pressable>
+            </Link>
+          </View>
+
+          <Text style={styles.footer}>
+            Study smart. Achieve more.
+          </Text>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F8FAFC',
+  },
+  content: {
+    flexGrow: 1,
+    paddingHorizontal: 25,
+    paddingTop: 35,
+    paddingBottom: 25,
+  },
+  logoContainer: {
+    alignItems: 'center',
+    marginBottom: 45,
+  },
+  logoIcon: {
+    width: 65,
+    height: 65,
+    borderRadius: 20,
+    backgroundColor: '#DBEAFE',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  logoEmoji: {
+    fontSize: 32,
+  },
+  logo: {
+    fontSize: 29,
+    fontWeight: '800',
+    color: '#172554',
+  },
+  logoBlue: {
+    color: '#2563EB',
+  },
+  tagline: {
+    color: '#64748B',
+    fontSize: 13,
+    marginTop: 5,
+  },
+  welcome: {
+    marginBottom: 30,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: '800',
+    color: '#172554',
+  },
+  subtitle: {
+    color: '#64748B',
+    fontSize: 14,
+    marginTop: 8,
+  },
+  inputGroup: {
+    marginBottom: 20,
+  },
+  label: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#334155',
+    marginBottom: 9,
+  },
+  input: {
+    height: 55,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    borderRadius: 12,
+    paddingHorizontal: 15,
+    fontSize: 14,
+    color: '#172554',
+  },
+  passwordContainer: {
+    height: 55,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    borderRadius: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 15,
+  },
+  passwordInput: {
+    flex: 1,
+    fontSize: 14,
+    color: '#172554',
+  },
+  showPassword: {
+    color: '#2563EB',
+    fontWeight: '700',
+    fontSize: 12,
+  },
+  forgotContainer: {
+    alignSelf: 'flex-end',
+    marginBottom: 25,
+  },
+  forgotText: {
+    color: '#2563EB',
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  loginButton: {
+    height: 55,
+    backgroundColor: '#2563EB',
+    borderRadius: 13,
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 3,
+  },
+  loginButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '800',
+  },
+  registerContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    marginTop: 27,
+  },
+  registerText: {
+    color: '#64748B',
+    fontSize: 13,
+  },
+  registerLink: {
+    color: '#2563EB',
+    fontWeight: '800',
+    fontSize: 13,
+  },
+  footer: {
+    textAlign: 'center',
+    color: '#94A3B8',
+    fontSize: 12,
+    marginTop: 45,
+  },
+});
