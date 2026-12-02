@@ -147,9 +147,9 @@ const upcomingAssignments = assignments
         {/* Progress */}
         <View style={styles.progressCard}>
           <Text style={styles.progressTitle}>Your Study Progress</Text>
-          <Text style={styles.progressNumber}>65%</Text>
+          <Text style={styles.progressNumber}>{progress}%</Text>
           <View style={styles.progressBackground}>
-            <View style={styles.progressFill} />
+            <View style={[styles.progressFill, { width: `${progress}%` }]} />
           </View>
           <Text style={styles.progressDescription}>
             Keep going! You're doing great.
@@ -162,60 +162,49 @@ const upcomingAssignments = assignments
         <View style={styles.statsContainer}>
           <View style={styles.statCard}>
             <Text style={styles.statIcon}>📚</Text>
-            <Text style={styles.statNumber}>08</Text>
+            <Text style={styles.statNumber}>{totalTasks.toString().padStart(2, "0")}</Text>
             <Text style={styles.statLabel}>Total Tasks</Text>
           </View>
 
           <View style={styles.statCard}>
             <Text style={styles.statIcon}>⏳</Text>
-            <Text style={styles.statNumber}>05</Text>
+            <Text style={styles.statNumber}>{pendingTasks.toString().padStart(2, "0")}</Text>
             <Text style={styles.statLabel}>Pending</Text>
           </View>
 
           <View style={styles.statCard}>
             <Text style={styles.statIcon}>✅</Text>
-            <Text style={styles.statNumber}>03</Text>
+            <Text style={styles.statNumber}>{completedTasks.toString().padStart(2, "0")}</Text>
             <Text style={styles.statLabel}>Completed</Text>
           </View>
         </View>
 
         {/* Upcoming Assignments */}
-        <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>Upcoming Assignments</Text>
-          <Text style={styles.viewAll}>View All</Text>
-        </View>
+       {loadingAssignments ? (
+       <ActivityIndicator size="large" color="#2563EB" />
+       ) : upcomingAssignments.length === 0 ? (
+       <Text style={{ textAlign: "center", color: "#64748B", margin: 20 }}>
+       No upcoming assignments.
+       </Text>
+       ) : (
+       upcomingAssignments.map((item) => (
+       <View style={styles.assignmentCard} key={item.id}>
+       <View style={styles.assignmentIcon}>
+         <Text style={styles.assignmentEmoji}>📚</Text>
+       </View>
 
-        <View style={styles.assignmentCard}>
-          <View style={styles.assignmentIcon}>
-            <Text style={styles.assignmentEmoji}>💻</Text>
-          </View>
+      <View style={styles.assignmentInfo}>
+        <Text style={styles.assignmentName}>{item.title}</Text>
+        <Text style={styles.assignmentSubject}>{item.subject}</Text>
+        <Text style={styles.dueDate}>Due: {item.dueDate}</Text>
+      </View>
 
-          <View style={styles.assignmentInfo}>
-            <Text style={styles.assignmentName}>Mobile Development</Text>
-            <Text style={styles.assignmentSubject}>Programming</Text>
-            <Text style={styles.dueDate}>Due Tomorrow</Text>
-          </View>
-
-          <View style={styles.priority}>
-            <Text style={styles.priorityText}>High</Text>
-          </View>
-        </View>
-
-        <View style={styles.assignmentCard}>
-          <View style={styles.assignmentIcon}>
-            <Text style={styles.assignmentEmoji}>🗄️</Text>
-          </View>
-
-          <View style={styles.assignmentInfo}>
-            <Text style={styles.assignmentName}>Database Design</Text>
-            <Text style={styles.assignmentSubject}>Database</Text>
-            <Text style={styles.dueDate}>Due Friday</Text>
-          </View>
-
-          <View style={styles.priority}>
-            <Text style={styles.priorityText}>Medium</Text>
-          </View>
-        </View>
+      <View style={styles.priority}>
+        <Text style={styles.priorityText}>Pending</Text>
+      </View>
+    </View>
+  ))
+)}
 
         {/* Bottom space */}
         <View style={{ height: 30 }} />
