@@ -210,13 +210,7 @@ export default function HomeScreen() {
         <View style={{ height: 30 }} />
       </ScrollView>
 
-      {/* Bottom Navigation Preview */}
-      <View style={styles.bottomNav}>
-        <Text style={styles.activeNav}>⌂{"\n"}Home</Text>
-        <Text style={styles.navItem}>▤{"\n"}Tasks</Text>
-        <Text style={styles.navItem}>▦{"\n"}Calendar</Text>
-        <Text style={styles.navItem}>♙{"\n"}Profile</Text>
-      </View>
+    
     </SafeAreaView>
   );
 }
@@ -359,6 +353,7 @@ const styles = StyleSheet.create({
   assignmentCard: {
     backgroundColor: "#FFFFFF",
     marginHorizontal: 20,
+    marginTop: 5,
     marginBottom: 12,
     padding: 14,
     borderRadius: 15,
@@ -407,27 +402,7 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: "700",
   },
-  bottomNav: {
-    flexDirection: "row",
-    justifyContent: "space-around",
-    backgroundColor: "#FFFFFF",
-    paddingVertical: 12,
-    borderTopWidth: 1,
-    borderTopColor: "#E2E8F0",
-  },
-  activeNav: {
-    color: "#2563EB",
-    fontSize: 12,
-    fontWeight: "800",
-    textAlign: "center",
-    lineHeight: 20,
-  },
-  navItem: {
-    color: "#94A3B8",
-    fontSize: 12,
-    textAlign: "center",
-    lineHeight: 20,
-  },
+  
   headerActions: {
     flexDirection: "row",
     alignItems: "center",
