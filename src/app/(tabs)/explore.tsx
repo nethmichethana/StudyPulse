@@ -33,6 +33,7 @@ interface Assignment {
   dueDate: string;
   description: string;
   userId: string;
+  status: "Pending" | "Completed";
 }
 
 export default function AssignmentScreen() {
@@ -46,6 +47,7 @@ export default function AssignmentScreen() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [status, setStatus] = useState<"Pending" | "Completed">("Pending");
 
   // Load assignments belonging to the logged-in user
   useEffect(() => {
@@ -88,6 +90,7 @@ export default function AssignmentScreen() {
     setDueDate("");
     setDescription("");
     setEditingId(null);
+    setStatus("Pending");
   };
 
   // Create or update assignment
@@ -114,6 +117,7 @@ export default function AssignmentScreen() {
         dueDate: dueDate.trim(),
         description: description.trim(),
         userId: user.uid,
+        status: status,
       };
 
       if (editingId) {
@@ -148,6 +152,7 @@ export default function AssignmentScreen() {
     setDueDate(assignment.dueDate);
     setDescription(assignment.description || "");
     setEditingId(assignment.id);
+    setStatus(assignment.status || "Pending");
   };
 
   // Delete assignment
@@ -234,6 +239,46 @@ export default function AssignmentScreen() {
             multiline
             textAlignVertical="top"
           />
+
+          <Text style={styles.label}>Assignment Status</Text>
+
+          <View style={{ flexDirection: "row", gap: 10, marginBottom: 15 }}>
+            <Pressable
+              onPress={() => setStatus("Pending")}
+              style={{
+                flex: 1,
+                padding: 12,
+                borderRadius: 10,
+                backgroundColor: status === "Pending" ? "#2563EB" : "#E2E8F0",
+                alignItems: "center",
+              }}
+            >
+              <Text
+                style={{ color: status === "Pending" ? "#FFFFFF" : "#334155" }}
+              >
+                Pending
+              </Text>
+            </Pressable>
+
+            <Pressable
+              onPress={() => setStatus("Completed")}
+              style={{
+                flex: 1,
+                padding: 12,
+                borderRadius: 10,
+                backgroundColor: status === "Completed" ? "#16A34A" : "#E2E8F0",
+                alignItems: "center",
+              }}
+            >
+              <Text
+                style={{
+                  color: status === "Completed" ? "#FFFFFF" : "#334155",
+                }}
+              >
+                Completed
+              </Text> 
+            </Pressable>
+          </View>
 
           <Pressable
             style={[styles.saveButton, saving && styles.disabledButton]}
