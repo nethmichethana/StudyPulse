@@ -1,16 +1,37 @@
-
-import React from 'react';
+import { useAuth } from "@/context/AuthContext";
 import {
-  View,
-  Text,
-  ScrollView,
-  StyleSheet,
-  StatusBar,
+  Alert,
   Pressable,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
+  const { logout } = useAuth();
+
+  const handleLogout = () => {
+    Alert.alert("Logout", "Are you sure you want to logout?", [
+      {
+        text: "Cancel",
+        style: "cancel",
+      },
+      {
+        text: "Logout",
+        style: "destructive",
+        onPress: async () => {
+          try {
+            await logout();
+          } catch (error) {
+            Alert.alert("Error", "Logout failed. Please try again.");
+          }
+        },
+      },
+    ]);
+  };
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor="#F8FAFC" />
@@ -25,8 +46,14 @@ export default function HomeScreen() {
             <Text style={styles.subtitle}>Your Academic Companion</Text>
           </View>
 
-          <View style={styles.profile}>
-            <Text style={styles.profileText}>S</Text>
+          <View style={styles.headerActions}>
+            <Pressable style={styles.logoutButton} onPress={handleLogout}>
+              <Text style={styles.logoutText}>Logout</Text>
+            </Pressable>
+
+            <View style={styles.profile}>
+              <Text style={styles.profileText}>S</Text>
+            </View>
           </View>
         </View>
 
@@ -129,40 +156,40 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: "#F8FAFC",
   },
   header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingHorizontal: 22,
     paddingTop: 15,
   },
   logo: {
     fontSize: 25,
-    fontWeight: '800',
-    color: '#172554',
+    fontWeight: "800",
+    color: "#172554",
   },
   logoBlue: {
-    color: '#2563EB',
+    color: "#2563EB",
   },
   subtitle: {
     fontSize: 12,
-    color: '#64748B',
+    color: "#64748B",
     marginTop: 3,
   },
   profile: {
     width: 43,
     height: 43,
     borderRadius: 22,
-    backgroundColor: '#DBEAFE',
-    justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: "#DBEAFE",
+    justifyContent: "center",
+    alignItems: "center",
   },
   profileText: {
     fontSize: 19,
-    fontWeight: '700',
-    color: '#2563EB',
+    fontWeight: "700",
+    color: "#2563EB",
   },
   welcome: {
     paddingHorizontal: 22,
@@ -171,67 +198,67 @@ const styles = StyleSheet.create({
   },
   greeting: {
     fontSize: 25,
-    fontWeight: '800',
-    color: '#172554',
+    fontWeight: "800",
+    color: "#172554",
   },
   description: {
     fontSize: 14,
-    color: '#64748B',
+    color: "#64748B",
     marginTop: 7,
   },
   progressCard: {
-    backgroundColor: '#2563EB',
+    backgroundColor: "#2563EB",
     marginHorizontal: 20,
     padding: 20,
     borderRadius: 18,
   },
   progressTitle: {
-    color: '#DBEAFE',
+    color: "#DBEAFE",
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   progressNumber: {
-    color: '#FFFFFF',
+    color: "#FFFFFF",
     fontSize: 32,
-    fontWeight: '800',
+    fontWeight: "800",
     marginTop: 10,
   },
   progressBackground: {
     height: 8,
-    backgroundColor: '#93C5FD',
+    backgroundColor: "#93C5FD",
     borderRadius: 10,
     marginTop: 12,
   },
   progressFill: {
-    width: '65%',
+    width: "65%",
     height: 8,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     borderRadius: 10,
   },
   progressDescription: {
-    color: '#DBEAFE',
+    color: "#DBEAFE",
     fontSize: 12,
     marginTop: 10,
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: '800',
-    color: '#172554',
+    fontWeight: "800",
+    color: "#172554",
     marginHorizontal: 22,
     marginTop: 27,
     marginBottom: 15,
   },
   statsContainer: {
-    flexDirection: 'row',
+    flexDirection: "row",
     paddingHorizontal: 16,
     gap: 10,
   },
   statCard: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     paddingVertical: 17,
     borderRadius: 15,
-    alignItems: 'center',
+    alignItems: "center",
     elevation: 2,
   },
   statIcon: {
@@ -239,44 +266,44 @@ const styles = StyleSheet.create({
   },
   statNumber: {
     fontSize: 23,
-    fontWeight: '800',
-    color: '#172554',
+    fontWeight: "800",
+    color: "#172554",
     marginTop: 8,
   },
   statLabel: {
     fontSize: 11,
-    color: '#64748B',
+    color: "#64748B",
     marginTop: 4,
   },
   sectionHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginRight: 22,
   },
   viewAll: {
-    color: '#2563EB',
+    color: "#2563EB",
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: "700",
     marginTop: 27,
   },
   assignmentCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     marginHorizontal: 20,
     marginBottom: 12,
     padding: 14,
     borderRadius: 15,
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     elevation: 2,
   },
   assignmentIcon: {
     width: 45,
     height: 45,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: "#EFF6FF",
     borderRadius: 12,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
   },
   assignmentEmoji: {
     fontSize: 22,
@@ -287,49 +314,65 @@ const styles = StyleSheet.create({
   },
   assignmentName: {
     fontSize: 14,
-    fontWeight: '700',
-    color: '#172554',
+    fontWeight: "700",
+    color: "#172554",
   },
   assignmentSubject: {
     fontSize: 12,
-    color: '#64748B',
+    color: "#64748B",
     marginTop: 4,
   },
   dueDate: {
     fontSize: 11,
-    color: '#EA580C',
+    color: "#EA580C",
     marginTop: 5,
   },
   priority: {
-    backgroundColor: '#FEE2E2',
+    backgroundColor: "#FEE2E2",
     paddingHorizontal: 9,
     paddingVertical: 5,
     borderRadius: 8,
   },
   priorityText: {
-    color: '#DC2626',
+    color: "#DC2626",
     fontSize: 10,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   bottomNav: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    backgroundColor: '#FFFFFF',
+    flexDirection: "row",
+    justifyContent: "space-around",
+    backgroundColor: "#FFFFFF",
     paddingVertical: 12,
     borderTopWidth: 1,
-    borderTopColor: '#E2E8F0',
+    borderTopColor: "#E2E8F0",
   },
   activeNav: {
-    color: '#2563EB',
+    color: "#2563EB",
     fontSize: 12,
-    fontWeight: '800',
-    textAlign: 'center',
+    fontWeight: "800",
+    textAlign: "center",
     lineHeight: 20,
   },
   navItem: {
-    color: '#94A3B8',
+    color: "#94A3B8",
     fontSize: 12,
-    textAlign: 'center',
+    textAlign: "center",
     lineHeight: 20,
+  },
+  headerActions: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+  },
+  logoutButton: {
+    backgroundColor: "#FEE2E2",
+    paddingHorizontal: 13,
+    paddingVertical: 9,
+    borderRadius: 10,
+  },
+  logoutText: {
+    color: "#DC2626",
+    fontSize: 12,
+    fontWeight: "700",
   },
 });
