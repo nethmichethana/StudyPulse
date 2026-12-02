@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
-import { useAuth } from "@/context/AuthContext";
 import { db } from "@/config/firebase";
+import { useAuth } from "@/context/AuthContext";
+import { useEffect, useState } from "react";
 
 import {
-  Alert,
   ActivityIndicator,
+  Alert,
   Pressable,
   ScrollView,
   StatusBar,
@@ -13,12 +13,7 @@ import {
   View,
 } from "react-native";
 
-import {
-  collection,
-  onSnapshot,
-  query,
-  where,
-} from "firebase/firestore";
+import { collection, onSnapshot, query, where } from "firebase/firestore";
 
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -37,60 +32,59 @@ export default function HomeScreen() {
 
   const { user } = useAuth();
 
-const [assignments, setAssignments] = useState<Assignment[]>([]);
-const [loadingAssignments, setLoadingAssignments] = useState(true);
+  const [assignments, setAssignments] = useState<Assignment[]>([]);
+  const [loadingAssignments, setLoadingAssignments] = useState(true);
 
-useEffect(() => {
-  if (!user) {
-    setAssignments([]);
-    setLoadingAssignments(false);
-    return;
-  }
-
-  const assignmentsQuery = query(
-    collection(db, "assignments"),
-    where("userId", "==", user.uid)
-  );
-
-  const unsubscribe = onSnapshot(
-    assignmentsQuery,
-    (snapshot) => {
-      const data = snapshot.docs.map((item) => ({
-        id: item.id,
-        ...item.data(),
-      })) as Assignment[];
-
-      setAssignments(data);
+  useEffect(() => {
+    if (!user) {
+      setAssignments([]);
       setLoadingAssignments(false);
-    },
-    (error) => {
-      console.log("Dashboard loading error:", error);
-      setLoadingAssignments(false);
-      Alert.alert("Error", "Could not load dashboard data.");
+      return;
     }
-  );
 
-  return unsubscribe;
-}, [user]);
+    const assignmentsQuery = query(
+      collection(db, "assignments"),
+      where("userId", "==", user.uid),
+    );
 
-const totalTasks = assignments.length;
+    const unsubscribe = onSnapshot(
+      assignmentsQuery,
+      (snapshot) => {
+        const data = snapshot.docs.map((item) => ({
+          id: item.id,
+          ...item.data(),
+        })) as Assignment[];
 
-const completedTasks = assignments.filter(
-  (item) => item.status === "Completed"
-).length;
+        setAssignments(data);
+        setLoadingAssignments(false);
+      },
+      (error) => {
+        console.log("Dashboard loading error:", error);
+        setLoadingAssignments(false);
+        Alert.alert("Error", "Could not load dashboard data.");
+      },
+    );
 
-const pendingTasks = assignments.filter(
-  (item) => item.status !== "Completed"
-).length;
+    return unsubscribe;
+  }, [user]);
 
-const progress = totalTasks === 0
-  ? 0
-  : Math.round((completedTasks / totalTasks) * 100);
+  const totalTasks = assignments.length;
 
-const upcomingAssignments = assignments
-  .filter((item) => item.status !== "Completed")
-  .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
-  .slice(0, 2);
+  const completedTasks = assignments.filter(
+    (item) => item.status === "Completed",
+  ).length;
+
+  const pendingTasks = assignments.filter(
+    (item) => item.status !== "Completed",
+  ).length;
+
+  const progress =
+    totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
+
+  const upcomingAssignments = assignments
+    .filter((item) => item.status !== "Completed")
+    .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
+    .slice(0, 2);
 
   const handleLogout = () => {
     Alert.alert("Logout", "Are you sure you want to logout?", [
@@ -162,49 +156,55 @@ const upcomingAssignments = assignments
         <View style={styles.statsContainer}>
           <View style={styles.statCard}>
             <Text style={styles.statIcon}>📚</Text>
-            <Text style={styles.statNumber}>{totalTasks.toString().padStart(2, "0")}</Text>
+            <Text style={styles.statNumber}>
+              {totalTasks.toString().padStart(2, "0")}
+            </Text>
             <Text style={styles.statLabel}>Total Tasks</Text>
           </View>
 
           <View style={styles.statCard}>
             <Text style={styles.statIcon}>⏳</Text>
-            <Text style={styles.statNumber}>{pendingTasks.toString().padStart(2, "0")}</Text>
+            <Text style={styles.statNumber}>
+              {pendingTasks.toString().padStart(2, "0")}
+            </Text>
             <Text style={styles.statLabel}>Pending</Text>
           </View>
 
           <View style={styles.statCard}>
             <Text style={styles.statIcon}>✅</Text>
-            <Text style={styles.statNumber}>{completedTasks.toString().padStart(2, "0")}</Text>
+            <Text style={styles.statNumber}>
+              {completedTasks.toString().padStart(2, "0")}
+            </Text>
             <Text style={styles.statLabel}>Completed</Text>
           </View>
         </View>
 
         {/* Upcoming Assignments */}
-       {loadingAssignments ? (
-       <ActivityIndicator size="large" color="#2563EB" />
-       ) : upcomingAssignments.length === 0 ? (
-       <Text style={{ textAlign: "center", color: "#64748B", margin: 20 }}>
-       No upcoming assignments.
-       </Text>
-       ) : (
-       upcomingAssignments.map((item) => (
-       <View style={styles.assignmentCard} key={item.id}>
-       <View style={styles.assignmentIcon}>
-         <Text style={styles.assignmentEmoji}>📚</Text>
-       </View>
+        {loadingAssignments ? (
+          <ActivityIndicator size="large" color="#2563EB" />
+        ) : upcomingAssignments.length === 0 ? (
+          <Text style={{ textAlign: "center", color: "#64748B", margin: 20 }}>
+            No upcoming assignments.
+          </Text>
+        ) : (
+          upcomingAssignments.map((item) => (
+            <View style={styles.assignmentCard} key={item.id}>
+              <View style={styles.assignmentIcon}>
+                <Text style={styles.assignmentEmoji}>📚</Text>
+              </View>
 
-      <View style={styles.assignmentInfo}>
-        <Text style={styles.assignmentName}>{item.title}</Text>
-        <Text style={styles.assignmentSubject}>{item.subject}</Text>
-        <Text style={styles.dueDate}>Due: {item.dueDate}</Text>
-      </View>
+              <View style={styles.assignmentInfo}>
+                <Text style={styles.assignmentName}>{item.title}</Text>
+                <Text style={styles.assignmentSubject}>{item.subject}</Text>
+                <Text style={styles.dueDate}>Due: {item.dueDate}</Text>
+              </View>
 
-      <View style={styles.priority}>
-        <Text style={styles.priorityText}>Pending</Text>
-      </View>
-    </View>
-  ))
-)}
+              <View style={styles.priority}>
+                <Text style={styles.priorityText}>Pending</Text>
+              </View>
+            </View>
+          ))
+        )}
 
         {/* Bottom space */}
         <View style={{ height: 30 }} />
@@ -320,6 +320,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     paddingHorizontal: 16,
     gap: 10,
+    marginBottom: 25,
   },
   statCard: {
     flex: 1,
