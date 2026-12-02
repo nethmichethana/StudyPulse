@@ -1,98 +1,335 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+
+import React from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  StyleSheet,
+  StatusBar,
+  Pressable,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
 
 export default function HomeScreen() {
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <SafeAreaView style={styles.container}>
+      <StatusBar barStyle="dark-content" backgroundColor="#F8FAFC" />
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        {/* Header */}
+        <View style={styles.header}>
+          <View>
+            <Text style={styles.logo}>
+              Study<Text style={styles.logoBlue}>Pulse.</Text>
+            </Text>
+            <Text style={styles.subtitle}>Your Academic Companion</Text>
+          </View>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+          <View style={styles.profile}>
+            <Text style={styles.profileText}>S</Text>
+          </View>
+        </View>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+        {/* Welcome */}
+        <View style={styles.welcome}>
+          <Text style={styles.greeting}>Hello, Student! 👋</Text>
+          <Text style={styles.description}>
+            Ready to make today productive?
+          </Text>
+        </View>
+
+        {/* Progress */}
+        <View style={styles.progressCard}>
+          <Text style={styles.progressTitle}>Your Study Progress</Text>
+          <Text style={styles.progressNumber}>65%</Text>
+          <View style={styles.progressBackground}>
+            <View style={styles.progressFill} />
+          </View>
+          <Text style={styles.progressDescription}>
+            Keep going! You're doing great.
+          </Text>
+        </View>
+
+        {/* Statistics */}
+        <Text style={styles.sectionTitle}>Overview</Text>
+
+        <View style={styles.statsContainer}>
+          <View style={styles.statCard}>
+            <Text style={styles.statIcon}>📚</Text>
+            <Text style={styles.statNumber}>08</Text>
+            <Text style={styles.statLabel}>Total Tasks</Text>
+          </View>
+
+          <View style={styles.statCard}>
+            <Text style={styles.statIcon}>⏳</Text>
+            <Text style={styles.statNumber}>05</Text>
+            <Text style={styles.statLabel}>Pending</Text>
+          </View>
+
+          <View style={styles.statCard}>
+            <Text style={styles.statIcon}>✅</Text>
+            <Text style={styles.statNumber}>03</Text>
+            <Text style={styles.statLabel}>Completed</Text>
+          </View>
+        </View>
+
+        {/* Upcoming Assignments */}
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>Upcoming Assignments</Text>
+          <Text style={styles.viewAll}>View All</Text>
+        </View>
+
+        <View style={styles.assignmentCard}>
+          <View style={styles.assignmentIcon}>
+            <Text style={styles.assignmentEmoji}>💻</Text>
+          </View>
+
+          <View style={styles.assignmentInfo}>
+            <Text style={styles.assignmentName}>Mobile Development</Text>
+            <Text style={styles.assignmentSubject}>Programming</Text>
+            <Text style={styles.dueDate}>Due Tomorrow</Text>
+          </View>
+
+          <View style={styles.priority}>
+            <Text style={styles.priorityText}>High</Text>
+          </View>
+        </View>
+
+        <View style={styles.assignmentCard}>
+          <View style={styles.assignmentIcon}>
+            <Text style={styles.assignmentEmoji}>🗄️</Text>
+          </View>
+
+          <View style={styles.assignmentInfo}>
+            <Text style={styles.assignmentName}>Database Design</Text>
+            <Text style={styles.assignmentSubject}>Database</Text>
+            <Text style={styles.dueDate}>Due Friday</Text>
+          </View>
+
+          <View style={styles.priority}>
+            <Text style={styles.priorityText}>Medium</Text>
+          </View>
+        </View>
+
+        {/* Bottom space */}
+        <View style={{ height: 30 }} />
+      </ScrollView>
+
+      {/* Bottom Navigation Preview */}
+      <View style={styles.bottomNav}>
+        <Text style={styles.activeNav}>⌂{"\n"}Home</Text>
+        <Text style={styles.navItem}>▤{"\n"}Tasks</Text>
+        <Text style={styles.navItem}>▦{"\n"}Calendar</Text>
+        <Text style={styles.navItem}>♙{"\n"}Profile</Text>
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
+    backgroundColor: '#F8FAFC',
+  },
+  header: {
     flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
+    justifyContent: 'space-between',
     alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    paddingHorizontal: 22,
+    paddingTop: 15,
   },
-  heroSection: {
-    alignItems: 'center',
+  logo: {
+    fontSize: 25,
+    fontWeight: '800',
+    color: '#172554',
+  },
+  logoBlue: {
+    color: '#2563EB',
+  },
+  subtitle: {
+    fontSize: 12,
+    color: '#64748B',
+    marginTop: 3,
+  },
+  profile: {
+    width: 43,
+    height: 43,
+    borderRadius: 22,
+    backgroundColor: '#DBEAFE',
     justifyContent: 'center',
+    alignItems: 'center',
+  },
+  profileText: {
+    fontSize: 19,
+    fontWeight: '700',
+    color: '#2563EB',
+  },
+  welcome: {
+    paddingHorizontal: 22,
+    marginTop: 32,
+    marginBottom: 22,
+  },
+  greeting: {
+    fontSize: 25,
+    fontWeight: '800',
+    color: '#172554',
+  },
+  description: {
+    fontSize: 14,
+    color: '#64748B',
+    marginTop: 7,
+  },
+  progressCard: {
+    backgroundColor: '#2563EB',
+    marginHorizontal: 20,
+    padding: 20,
+    borderRadius: 18,
+  },
+  progressTitle: {
+    color: '#DBEAFE',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  progressNumber: {
+    color: '#FFFFFF',
+    fontSize: 32,
+    fontWeight: '800',
+    marginTop: 10,
+  },
+  progressBackground: {
+    height: 8,
+    backgroundColor: '#93C5FD',
+    borderRadius: 10,
+    marginTop: 12,
+  },
+  progressFill: {
+    width: '65%',
+    height: 8,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 10,
+  },
+  progressDescription: {
+    color: '#DBEAFE',
+    fontSize: 12,
+    marginTop: 10,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#172554',
+    marginHorizontal: 22,
+    marginTop: 27,
+    marginBottom: 15,
+  },
+  statsContainer: {
+    flexDirection: 'row',
+    paddingHorizontal: 16,
+    gap: 10,
+  },
+  statCard: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+    backgroundColor: '#FFFFFF',
+    paddingVertical: 17,
+    borderRadius: 15,
+    alignItems: 'center',
+    elevation: 2,
   },
-  title: {
+  statIcon: {
+    fontSize: 22,
+  },
+  statNumber: {
+    fontSize: 23,
+    fontWeight: '800',
+    color: '#172554',
+    marginTop: 8,
+  },
+  statLabel: {
+    fontSize: 11,
+    color: '#64748B',
+    marginTop: 4,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginRight: 22,
+  },
+  viewAll: {
+    color: '#2563EB',
+    fontSize: 13,
+    fontWeight: '700',
+    marginTop: 27,
+  },
+  assignmentCard: {
+    backgroundColor: '#FFFFFF',
+    marginHorizontal: 20,
+    marginBottom: 12,
+    padding: 14,
+    borderRadius: 15,
+    flexDirection: 'row',
+    alignItems: 'center',
+    elevation: 2,
+  },
+  assignmentIcon: {
+    width: 45,
+    height: 45,
+    backgroundColor: '#EFF6FF',
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  assignmentEmoji: {
+    fontSize: 22,
+  },
+  assignmentInfo: {
+    flex: 1,
+    marginLeft: 12,
+  },
+  assignmentName: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#172554',
+  },
+  assignmentSubject: {
+    fontSize: 12,
+    color: '#64748B',
+    marginTop: 4,
+  },
+  dueDate: {
+    fontSize: 11,
+    color: '#EA580C',
+    marginTop: 5,
+  },
+  priority: {
+    backgroundColor: '#FEE2E2',
+    paddingHorizontal: 9,
+    paddingVertical: 5,
+    borderRadius: 8,
+  },
+  priorityText: {
+    color: '#DC2626',
+    fontSize: 10,
+    fontWeight: '700',
+  },
+  bottomNav: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    backgroundColor: '#FFFFFF',
+    paddingVertical: 12,
+    borderTopWidth: 1,
+    borderTopColor: '#E2E8F0',
+  },
+  activeNav: {
+    color: '#2563EB',
+    fontSize: 12,
+    fontWeight: '800',
     textAlign: 'center',
+    lineHeight: 20,
   },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  navItem: {
+    color: '#94A3B8',
+    fontSize: 12,
+    textAlign: 'center',
+    lineHeight: 20,
   },
 });
