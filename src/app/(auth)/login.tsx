@@ -10,14 +10,42 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
+  Alert,
+  ActivityIndicator,
 } from 'react-native';
-import { Link } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useAuth } from '@/context/AuthContext';
 
 export default function LoginScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+
+  const { login } = useAuth();
+  const router = useRouter();
+
+  const handleLogin = async () => {
+    if (!email.trim() || !password) {
+      Alert.alert('Missing Details', 'Please enter your email and password.');
+      return;
+    }
+
+    try {
+      setSubmitting(true);
+      await login(email, password);
+      Alert.alert('Success', 'Login successful!');
+      router.replace('/(tabs)');
+    } catch (error: any) {
+      Alert.alert(
+        'Login Failed',
+        error.message || 'Please check your email and password.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -32,7 +60,6 @@ export default function LoginScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          {/* Logo */}
           <View style={styles.logoContainer}>
             <View style={styles.logoIcon}>
               <Text style={styles.logoEmoji}>📚</Text>
@@ -47,7 +74,6 @@ export default function LoginScreen() {
             </Text>
           </View>
 
-          {/* Welcome */}
           <View style={styles.welcome}>
             <Text style={styles.title}>Welcome Back!</Text>
             <Text style={styles.subtitle}>
@@ -55,7 +81,6 @@ export default function LoginScreen() {
             </Text>
           </View>
 
-          {/* Email */}
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Email Address</Text>
 
@@ -67,10 +92,10 @@ export default function LoginScreen() {
               onChangeText={setEmail}
               keyboardType="email-address"
               autoCapitalize="none"
+              autoCorrect={false}
             />
           </View>
 
-          {/* Password */}
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Password</Text>
 
@@ -94,17 +119,22 @@ export default function LoginScreen() {
             </View>
           </View>
 
-          {/* Forgot Password */}
           <Pressable style={styles.forgotContainer}>
             <Text style={styles.forgotText}>Forgot Password?</Text>
           </Pressable>
 
-          {/* Login Button */}
-          <Pressable style={styles.loginButton}>
-            <Text style={styles.loginButtonText}>Login</Text>
+          <Pressable
+            style={styles.loginButton}
+            onPress={handleLogin}
+            disabled={submitting}
+          >
+            {submitting ? (
+              <ActivityIndicator color="#FFFFFF" />
+            ) : (
+              <Text style={styles.loginButtonText}>Login</Text>
+            )}
           </Pressable>
 
-          {/* Register Link */}
           <View style={styles.registerContainer}>
             <Text style={styles.registerText}>
               Don't have an account?{' '}
