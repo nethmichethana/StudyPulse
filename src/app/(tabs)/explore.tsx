@@ -155,6 +155,22 @@ export default function AssignmentScreen() {
     setStatus(assignment.status || "Pending");
   };
 
+  // Change assignment status
+  const handleToggleStatus = async (item: Assignment) => {
+  const newStatus =
+    item.status === 'Completed' ? 'Pending' : 'Completed';
+
+  try {
+    await updateDoc(doc(db, 'assignments', item.id), {
+      status: newStatus,
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    console.log('Status update error:', error);
+    Alert.alert('Error', 'Could not update assignment status.');
+  }
+};
+
   // Delete assignment
   const handleDelete = (id: string) => {
     Alert.alert(
@@ -276,7 +292,7 @@ export default function AssignmentScreen() {
                 }}
               >
                 Completed
-              </Text> 
+              </Text>
             </Pressable>
           </View>
 
@@ -330,11 +346,36 @@ export default function AssignmentScreen() {
                 <Text style={styles.dueDate}>Due: {item.dueDate}</Text>
 
                 {!!item.description && (
-                  <Text style={styles.description}>{item.description}</Text>
+                  <Text style={styles.description}>{item.description}</Text>      
                 )}
+                <Text
+                style={{
+                color: item.status === 'Completed' ? '#16A34A' : '#EA580C',
+                fontWeight: '700',
+                marginTop: 8,
+                }}
+                >
+                Status: {item.status || 'Pending'}
+                </Text>
               </View>
 
               <View style={styles.actions}>
+
+                <Pressable
+                style={{
+                flex: 1,
+                backgroundColor: '#E0F2FE',
+                padding: 10,
+                borderRadius: 9,
+                alignItems: 'center',
+                }}
+                onPress={() => handleToggleStatus(item)}
+                >
+              <Text style={{ color: '#0369A1', fontWeight: '700' }}>
+                {item.status === 'Completed' ? 'Mark Pending' : 'Mark Completed'}
+              </Text>
+             </Pressable>
+
                 <Pressable
                   style={styles.editButton}
                   onPress={() => handleEdit(item)}
