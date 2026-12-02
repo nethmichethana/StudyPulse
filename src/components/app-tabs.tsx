@@ -1,41 +1,40 @@
-import { NativeTabs } from 'expo-router/native-tabs';
-import { useColorScheme } from 'react-native';
 
-import { Colors } from '@/constants/theme';
+import { Tabs } from 'expo-router';
 
 export default function AppTabs() {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
-
   return (
-    <NativeTabs
-      backgroundColor={colors.background}
-      indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: '#2563EB' } }}
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: '#2563EB',
+        tabBarInactiveTintColor: '#64748B',
+        tabBarStyle: {
+          backgroundColor: '#FFFFFF',
+          height: 65,
+          paddingBottom: 8,
+          paddingTop: 8,
+        },
+      }}
     >
-      {/* Home Tab */}
-      <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="house.fill" />
-      </NativeTabs.Trigger>
+      <Tabs.Screen
+        name="index"
+        options={{ title: 'Home' }}
+      />
 
-      {/* Tasks Tab */}
-      <NativeTabs.Trigger name="explore">
-        <NativeTabs.Trigger.Label>Tasks</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="checklist" />
-      </NativeTabs.Trigger>
+      <Tabs.Screen
+        name="explore"
+        options={{ title: 'Tasks' }}
+      />
 
-      {/* Calendar Tab */}
-      <NativeTabs.Trigger name="calendar">
-        <NativeTabs.Trigger.Label>Calendar</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="calendar" />
-      </NativeTabs.Trigger>
+      <Tabs.Screen
+        name="calendar"
+        options={{ title: 'Calendar' }}
+      />
 
-      {/* Profile Tab */}
-      <NativeTabs.Trigger name="profile">
-        <NativeTabs.Trigger.Label>Profile</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="person.crop.circle" />
-      </NativeTabs.Trigger>
-    </NativeTabs>
+      <Tabs.Screen
+        name="profile"
+        options={{ title: 'Profile' }}
+      />
+    </Tabs>
   );
 }
