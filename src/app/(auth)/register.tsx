@@ -10,15 +10,63 @@ import {
   KeyboardAvoidingView,
   Platform,
   StatusBar,
+  Alert,
+  ActivityIndicator,
 } from 'react-native';
 import { Link } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useAuth } from '@/context/AuthContext';
 
 export default function RegisterScreen() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const { register } = useAuth();
+
+  const handleRegister = async () => {
+    if (!name.trim() || !email.trim() || !password || !confirmPassword) {
+      Alert.alert('Missing Details', 'Please fill in all fields.');
+      return;
+    }
+
+    if (password.length < 6) {
+      Alert.alert(
+        'Weak Password',
+        'Password must contain at least 6 characters.'
+      );
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      Alert.alert('Password Mismatch', 'Passwords do not match.');
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      await register(name, email, password);
+
+      Alert.alert('Success', 'Your account has been created!');
+    } catch (error: any) {
+      let message = 'Something went wrong. Please try again.';
+
+      if (error.code === 'auth/email-already-in-use') {
+        message = 'This email is already registered.';
+      } else if (error.code === 'auth/invalid-email') {
+        message = 'Please enter a valid email address.';
+      } else if (error.code === 'auth/weak-password') {
+        message = 'Please choose a stronger password.';
+      }
+
+      Alert.alert('Registration Failed', message);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -89,10 +137,21 @@ export default function RegisterScreen() {
             secureTextEntry
           />
 
-          <Pressable style={styles.registerButton}>
-            <Text style={styles.registerButtonText}>
-              Create Account
-            </Text>
+          <Pressable
+            style={[
+              styles.registerButton,
+              loading && { opacity: 0.7 },
+            ]}
+            onPress={handleRegister}
+            disabled={loading}
+          >
+            {loading ? (
+              <ActivityIndicator color="#FFFFFF" />
+            ) : (
+              <Text style={styles.registerButtonText}>
+                Create Account
+              </Text>
+            )}
           </Pressable>
 
           <View style={styles.loginContainer}>
