@@ -1,6 +1,10 @@
+import { useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
+import { db } from "@/config/firebase";
+
 import {
   Alert,
+  ActivityIndicator,
   Pressable,
   ScrollView,
   StatusBar,
@@ -8,10 +12,85 @@ import {
   Text,
   View,
 } from "react-native";
+
+import {
+  collection,
+  onSnapshot,
+  query,
+  where,
+} from "firebase/firestore";
+
 import { SafeAreaView } from "react-native-safe-area-context";
+
+interface Assignment {
+  id: string;
+  title: string;
+  subject: string;
+  dueDate: string;
+  description?: string;
+  userId: string;
+  status?: "Pending" | "Completed";
+}
 
 export default function HomeScreen() {
   const { logout } = useAuth();
+
+  const { user } = useAuth();
+
+const [assignments, setAssignments] = useState<Assignment[]>([]);
+const [loadingAssignments, setLoadingAssignments] = useState(true);
+
+useEffect(() => {
+  if (!user) {
+    setAssignments([]);
+    setLoadingAssignments(false);
+    return;
+  }
+
+  const assignmentsQuery = query(
+    collection(db, "assignments"),
+    where("userId", "==", user.uid)
+  );
+
+  const unsubscribe = onSnapshot(
+    assignmentsQuery,
+    (snapshot) => {
+      const data = snapshot.docs.map((item) => ({
+        id: item.id,
+        ...item.data(),
+      })) as Assignment[];
+
+      setAssignments(data);
+      setLoadingAssignments(false);
+    },
+    (error) => {
+      console.log("Dashboard loading error:", error);
+      setLoadingAssignments(false);
+      Alert.alert("Error", "Could not load dashboard data.");
+    }
+  );
+
+  return unsubscribe;
+}, [user]);
+
+const totalTasks = assignments.length;
+
+const completedTasks = assignments.filter(
+  (item) => item.status === "Completed"
+).length;
+
+const pendingTasks = assignments.filter(
+  (item) => item.status !== "Completed"
+).length;
+
+const progress = totalTasks === 0
+  ? 0
+  : Math.round((completedTasks / totalTasks) * 100);
+
+const upcomingAssignments = assignments
+  .filter((item) => item.status !== "Completed")
+  .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
+  .slice(0, 2);
 
   const handleLogout = () => {
     Alert.alert("Logout", "Are you sure you want to logout?", [
