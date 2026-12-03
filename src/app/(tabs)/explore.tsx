@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -9,6 +10,7 @@ import {
   TextInput,
   View,
 } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import {
@@ -157,19 +159,19 @@ export default function AssignmentScreen() {
 
   // Change assignment status
   const handleToggleStatus = async (item: Assignment) => {
-  const newStatus =
-    item.status === 'Completed' ? 'Pending' : 'Completed';
+    const newStatus =
+      item.status === "Completed" ? "Pending" : "Completed";
 
-  try {
-    await updateDoc(doc(db, 'assignments', item.id), {
-      status: newStatus,
-      updatedAt: serverTimestamp(),
-    });
-  } catch (error) {
-    console.log('Status update error:', error);
-    Alert.alert('Error', 'Could not update assignment status.');
-  }
-};
+    try {
+      await updateDoc(doc(db, "assignments", item.id), {
+        status: newStatus,
+        updatedAt: serverTimestamp(),
+      });
+    } catch (error) {
+      console.log("Status update error:", error);
+      Alert.alert("Error", "Could not update assignment status.");
+    }
+  };
 
   // Delete assignment
   const handleDelete = (id: string) => {
@@ -177,10 +179,7 @@ export default function AssignmentScreen() {
       "Delete Assignment",
       "Are you sure you want to delete this assignment?",
       [
-        {
-          text: "Cancel",
-          style: "cancel",
-        },
+        { text: "Cancel", style: "cancel" },
         {
           text: "Delete",
           style: "destructive",
@@ -198,6 +197,12 @@ export default function AssignmentScreen() {
     );
   };
 
+  const completedCount = assignments.filter(
+    (item) => item.status === "Completed",
+  ).length;
+
+  const pendingCount = assignments.length - completedCount;
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView
@@ -205,72 +210,148 @@ export default function AssignmentScreen() {
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
+        {/* Header */}
         <View style={styles.header}>
-          <Text style={styles.logo}>
-            Study<Text style={styles.logoBlue}>Pulse.</Text>
+          <View>
+            <Text style={styles.logo}>
+              Study<Text style={styles.logoBlue}>Pulse.</Text>
+            </Text>
+            <Text style={styles.subtitle}>MANAGE YOUR ACADEMIC TASKS</Text>
+          </View>
+
+          <View style={styles.headerIcon}>
+            <Ionicons name="clipboard-outline" size={25} color="#2563EB" />
+          </View>
+        </View>
+
+        {/* Page Introduction */}
+        <View style={styles.intro}>
+          <Text style={styles.pageTitle}>My Tasks</Text>
+          <Text style={styles.pageDescription}>
+            Organize your assignments and stay productive.
           </Text>
-          <Text style={styles.subtitle}>Manage your academic tasks</Text>
+        </View>
+
+        {/* Summary */}
+        <View style={styles.summaryContainer}>
+          <View style={styles.summaryCard}>
+            <Text style={styles.summaryNumber}>{assignments.length}</Text>
+            <Text style={styles.summaryLabel}>Total</Text>
+          </View>
+
+          <View style={styles.summaryCard}>
+            <Text style={[styles.summaryNumber, { color: "#D97706" }]}>
+              {pendingCount}
+            </Text>
+            <Text style={styles.summaryLabel}>Pending</Text>
+          </View>
+
+          <View style={styles.summaryCard}>
+            <Text style={[styles.summaryNumber, { color: "#16A36A" }]}>
+              {completedCount}
+            </Text>
+            <Text style={styles.summaryLabel}>Completed</Text>
+          </View>
         </View>
 
         {/* Assignment Form */}
         <View style={styles.formCard}>
-          <Text style={styles.sectionTitle}>
-            {editingId ? "Edit Assignment" : "Add New Assignment"}
-          </Text>
+          <View style={styles.formHeading}>
+            <View style={styles.formIcon}>
+              <Ionicons
+                name={editingId ? "create-outline" : "add"}
+                size={23}
+                color="#2563EB"
+              />
+            </View>
+
+            <View style={{ flex: 1 }}>
+              <Text style={styles.sectionTitle}>
+                {editingId ? "Edit Assignment" : "New Assignment"}
+              </Text>
+              <Text style={styles.formSubtitle}>
+                {editingId
+                  ? "Update your assignment details"
+                  : "Add a new task to your study plan"}
+              </Text>
+            </View>
+          </View>
 
           <Text style={styles.label}>Assignment Title *</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="Enter assignment title"
-            placeholderTextColor="#94A3B8"
-            value={title}
-            onChangeText={setTitle}
-          />
+          <View style={styles.inputContainer}>
+            <Ionicons name="document-text-outline" size={19} color="#94A3B8" />
+            <TextInput
+              style={styles.input}
+              placeholder="Enter assignment title"
+              placeholderTextColor="#94A3B8"
+              value={title}
+              onChangeText={setTitle}
+            />
+          </View>
 
           <Text style={styles.label}>Subject *</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="Enter subject name"
-            placeholderTextColor="#94A3B8"
-            value={subject}
-            onChangeText={setSubject}
-          />
+          <View style={styles.inputContainer}>
+            <Ionicons name="book-outline" size={19} color="#94A3B8" />
+            <TextInput
+              style={styles.input}
+              placeholder="Enter subject name"
+              placeholderTextColor="#94A3B8"
+              value={subject}
+              onChangeText={setSubject}
+            />
+          </View>
 
           <Text style={styles.label}>Due Date *</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="YYYY-MM-DD (e.g. 2026-12-20)"
-            placeholderTextColor="#94A3B8"
-            value={dueDate}
-            onChangeText={setDueDate}
-          />
+          <View style={styles.inputContainer}>
+            <Ionicons name="calendar-outline" size={19} color="#94A3B8" />
+            <TextInput
+              style={styles.input}
+              placeholder="YYYY-MM-DD (e.g. 2026-12-20)"
+              placeholderTextColor="#94A3B8"
+              value={dueDate}
+              onChangeText={setDueDate}
+            />
+          </View>
 
           <Text style={styles.label}>Description</Text>
-          <TextInput
-            style={[styles.input, styles.descriptionInput]}
-            placeholder="Enter assignment details"
-            placeholderTextColor="#94A3B8"
-            value={description}
-            onChangeText={setDescription}
-            multiline
-            textAlignVertical="top"
-          />
+          <View style={[styles.inputContainer, styles.descriptionContainer]}>
+            <Ionicons
+              name="reader-outline"
+              size={19}
+              color="#94A3B8"
+              style={{ marginTop: 3 }}
+            />
+            <TextInput
+              style={[styles.input, styles.descriptionInput]}
+              placeholder="Enter assignment details"
+              placeholderTextColor="#94A3B8"
+              value={description}
+              onChangeText={setDescription}
+              multiline
+              textAlignVertical="top"
+            />
+          </View>
 
           <Text style={styles.label}>Assignment Status</Text>
 
-          <View style={{ flexDirection: "row", gap: 10, marginBottom: 15 }}>
+          <View style={styles.statusContainer}>
             <Pressable
               onPress={() => setStatus("Pending")}
-              style={{
-                flex: 1,
-                padding: 12,
-                borderRadius: 10,
-                backgroundColor: status === "Pending" ? "#2563EB" : "#E2E8F0",
-                alignItems: "center",
-              }}
+              style={[
+                styles.statusOption,
+                status === "Pending" && styles.pendingSelected,
+              ]}
             >
+              <Ionicons
+                name="time-outline"
+                size={18}
+                color={status === "Pending" ? "#FFFFFF" : "#D97706"}
+              />
               <Text
-                style={{ color: status === "Pending" ? "#FFFFFF" : "#334155" }}
+                style={[
+                  styles.statusOptionText,
+                  status === "Pending" && styles.selectedStatusText,
+                ]}
               >
                 Pending
               </Text>
@@ -278,18 +359,21 @@ export default function AssignmentScreen() {
 
             <Pressable
               onPress={() => setStatus("Completed")}
-              style={{
-                flex: 1,
-                padding: 12,
-                borderRadius: 10,
-                backgroundColor: status === "Completed" ? "#16A34A" : "#E2E8F0",
-                alignItems: "center",
-              }}
+              style={[
+                styles.statusOption,
+                status === "Completed" && styles.completedSelected,
+              ]}
             >
+              <Ionicons
+                name="checkmark-circle-outline"
+                size={18}
+                color={status === "Completed" ? "#FFFFFF" : "#16A36A"}
+              />
               <Text
-                style={{
-                  color: status === "Completed" ? "#FFFFFF" : "#334155",
-                }}
+                style={[
+                  styles.statusOptionText,
+                  status === "Completed" && styles.selectedStatusText,
+                ]}
               >
                 Completed
               </Text>
@@ -304,9 +388,16 @@ export default function AssignmentScreen() {
             {saving ? (
               <ActivityIndicator color="#FFFFFF" />
             ) : (
-              <Text style={styles.saveButtonText}>
-                {editingId ? "Update Assignment" : "+ Add Assignment"}
-              </Text>
+              <>
+                <Ionicons
+                  name={editingId ? "save-outline" : "add-circle-outline"}
+                  size={20}
+                  color="#FFFFFF"
+                />
+                <Text style={styles.saveButtonText}>
+                  {editingId ? "Update Assignment" : "Add Assignment"}
+                </Text>
+              </>
             )}
           </Pressable>
 
@@ -319,8 +410,16 @@ export default function AssignmentScreen() {
 
         {/* Assignment List */}
         <View style={styles.listHeader}>
-          <Text style={styles.sectionTitle}>My Assignments</Text>
-          <Text style={styles.count}>{assignments.length} Total</Text>
+          <View>
+            <Text style={styles.sectionTitle}>My Assignments</Text>
+            <Text style={styles.listSubtitle}>
+              Keep track of your academic work
+            </Text>
+          </View>
+
+          <View style={styles.countBadge}>
+            <Text style={styles.countText}>{assignments.length}</Text>
+          </View>
         </View>
 
         {loading ? (
@@ -331,7 +430,13 @@ export default function AssignmentScreen() {
           />
         ) : assignments.length === 0 ? (
           <View style={styles.emptyCard}>
-            <Text style={styles.emptyIcon}>📚</Text>
+            <View style={styles.emptyIconBox}>
+              <Ionicons
+                name="file-tray-outline"
+                size={32}
+                color="#2563EB"
+              />
+            </View>
             <Text style={styles.emptyTitle}>No Assignments Yet</Text>
             <Text style={styles.emptyText}>
               Add your first assignment using the form above.
@@ -340,46 +445,80 @@ export default function AssignmentScreen() {
         ) : (
           assignments.map((item) => (
             <View style={styles.assignmentCard} key={item.id}>
-              <View style={styles.assignmentInfo}>
-                <Text style={styles.assignmentTitle}>{item.title}</Text>
-                <Text style={styles.subject}>{item.subject}</Text>
-                <Text style={styles.dueDate}>Due: {item.dueDate}</Text>
+              <View style={styles.assignmentTop}>
+                <View style={styles.assignmentIcon}>
+                  <Ionicons
+                    name="document-text-outline"
+                    size={23}
+                    color="#2563EB"
+                  />
+                </View>
 
-                {!!item.description && (
-                  <Text style={styles.description}>{item.description}</Text>      
-                )}
-                <Text
-                style={{
-                color: item.status === 'Completed' ? '#16A34A' : '#EA580C',
-                fontWeight: '700',
-                marginTop: 8,
-                }}
+                <View style={styles.assignmentInfo}>
+                  <Text style={styles.assignmentTitle}>{item.title}</Text>
+                  <Text style={styles.subject}>{item.subject}</Text>
+                </View>
+
+                <View
+                  style={[
+                    styles.statusBadge,
+                    item.status === "Completed"
+                      ? styles.completedBadge
+                      : styles.pendingBadge,
+                  ]}
                 >
-                Status: {item.status || 'Pending'}
-                </Text>
+                  <Text
+                    style={[
+                      styles.statusBadgeText,
+                      item.status === "Completed"
+                        ? styles.completedBadgeText
+                        : styles.pendingBadgeText,
+                    ]}
+                  >
+                    {item.status || "Pending"}
+                  </Text>
+                </View>
               </View>
 
-              <View style={styles.actions}>
+              <View style={styles.assignmentDetails}>
+                <Ionicons
+                  name="calendar-outline"
+                  size={15}
+                  color="#D97706"
+                />
+                <Text style={styles.dueDate}>Due: {item.dueDate}</Text>
+              </View>
 
+              {!!item.description && (
+                <Text style={styles.description}>{item.description}</Text>
+              )}
+
+              <View style={styles.cardDivider} />
+
+              <View style={styles.actions}>
                 <Pressable
-                style={{
-                flex: 1,
-                backgroundColor: '#E0F2FE',
-                padding: 10,
-                borderRadius: 9,
-                alignItems: 'center',
-                }}
-                onPress={() => handleToggleStatus(item)}
+                  style={styles.completeButton}
+                  onPress={() => handleToggleStatus(item)}
                 >
-              <Text style={{ color: '#0369A1', fontWeight: '700' }}>
-                {item.status === 'Completed' ? 'Mark Pending' : 'Mark Completed'}
-              </Text>
-             </Pressable>
+                  <Ionicons
+                    name={
+                      item.status === "Completed"
+                        ? "refresh-outline"
+                        : "checkmark-circle-outline"
+                    }
+                    size={17}
+                    color="#0369A1"
+                  />
+                  <Text style={styles.completeText}>
+                    {item.status === "Completed" ? "Reopen" : "Complete"}
+                  </Text>
+                </Pressable>
 
                 <Pressable
                   style={styles.editButton}
                   onPress={() => handleEdit(item)}
                 >
+                  <Ionicons name="create-outline" size={17} color="#1D4ED8" />
                   <Text style={styles.editText}>Edit</Text>
                 </Pressable>
 
@@ -387,6 +526,7 @@ export default function AssignmentScreen() {
                   style={styles.deleteButton}
                   onPress={() => handleDelete(item.id)}
                 >
+                  <Ionicons name="trash-outline" size={17} color="#DC2626" />
                   <Text style={styles.deleteText}>Delete</Text>
                 </Pressable>
               </View>
@@ -403,75 +543,202 @@ export default function AssignmentScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F8FAFC",
+    backgroundColor: "#F5F7FC",
   },
   content: {
     paddingHorizontal: 20,
-    paddingTop: 20,
+    paddingTop: 12,
     paddingBottom: 20,
   },
   header: {
-    marginBottom: 25,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 24,
   },
   logo: {
-    fontSize: 26,
+    fontSize: 25,
     fontWeight: "800",
     color: "#172554",
+    letterSpacing: -0.8,
   },
   logoBlue: {
     color: "#2563EB",
   },
   subtitle: {
+    color: "#94A3B8",
+    fontSize: 9,
+    fontWeight: "700",
+    letterSpacing: 1.2,
+    marginTop: 4,
+  },
+  headerIcon: {
+    width: 45,
+    height: 45,
+    borderRadius: 15,
+    backgroundColor: "#E8F0FF",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  intro: {
+    marginBottom: 20,
+  },
+  pageTitle: {
+    fontSize: 26,
+    fontWeight: "800",
+    color: "#172554",
+    letterSpacing: -0.6,
+  },
+  pageDescription: {
+    fontSize: 12,
     color: "#64748B",
-    fontSize: 13,
-    marginTop: 5,
+    marginTop: 6,
+  },
+  summaryContainer: {
+    flexDirection: "row",
+    gap: 10,
+    marginBottom: 22,
+  },
+  summaryCard: {
+    flex: 1,
+    backgroundColor: "#FFFFFF",
+    paddingVertical: 14,
+    borderRadius: 16,
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: "#EEF2F7",
+    elevation: 2,
+  },
+  summaryNumber: {
+    fontSize: 23,
+    fontWeight: "800",
+    color: "#172554",
+  },
+  summaryLabel: {
+    fontSize: 10,
+    color: "#64748B",
+    fontWeight: "600",
+    marginTop: 4,
   },
   formCard: {
     backgroundColor: "#FFFFFF",
     padding: 18,
-    borderRadius: 16,
-    elevation: 2,
+    borderRadius: 21,
+    borderWidth: 1,
+    borderColor: "#EEF2F7",
+    elevation: 3,
+    shadowColor: "#64748B",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.06,
+    shadowRadius: 7,
+  },
+  formHeading: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    marginBottom: 8,
+  },
+  formIcon: {
+    width: 43,
+    height: 43,
+    borderRadius: 14,
+    backgroundColor: "#E8F0FF",
+    justifyContent: "center",
+    alignItems: "center",
   },
   sectionTitle: {
-    fontSize: 19,
+    fontSize: 18,
     fontWeight: "800",
     color: "#172554",
   },
+  formSubtitle: {
+    fontSize: 10,
+    color: "#94A3B8",
+    marginTop: 4,
+  },
   label: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: "700",
     color: "#334155",
     marginTop: 16,
-    marginBottom: 7,
+    marginBottom: 8,
   },
-  input: {
-    height: 48,
+  inputContainer: {
+    minHeight: 49,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
     backgroundColor: "#F8FAFC",
     borderWidth: 1,
     borderColor: "#E2E8F0",
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    fontSize: 14,
+    borderRadius: 12,
+    paddingHorizontal: 13,
+  },
+  input: {
+    flex: 1,
+    height: 48,
+    fontSize: 13,
     color: "#172554",
+    paddingVertical: 0,
+  },
+  descriptionContainer: {
+    alignItems: "flex-start",
+    paddingTop: 13,
   },
   descriptionInput: {
-    height: 85,
-    paddingTop: 12,
+    height: 80,
+    paddingTop: 0,
+    textAlignVertical: "top",
+  },
+  statusContainer: {
+    flexDirection: "row",
+    gap: 10,
+  },
+  statusOption: {
+    flex: 1,
+    minHeight: 45,
+    borderRadius: 11,
+    backgroundColor: "#F8FAFC",
+    borderWidth: 1,
+    borderColor: "#E2E8F0",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 7,
+  },
+  pendingSelected: {
+    backgroundColor: "#D97706",
+    borderColor: "#D97706",
+  },
+  completedSelected: {
+    backgroundColor: "#16A36A",
+    borderColor: "#16A36A",
+  },
+  statusOptionText: {
+    fontSize: 12,
+    fontWeight: "700",
+    color: "#475569",
+  },
+  selectedStatusText: {
+    color: "#FFFFFF",
   },
   saveButton: {
-    height: 50,
+    minHeight: 51,
     backgroundColor: "#2563EB",
-    borderRadius: 11,
+    borderRadius: 13,
     justifyContent: "center",
     alignItems: "center",
+    flexDirection: "row",
+    gap: 9,
     marginTop: 22,
+    elevation: 3,
   },
   disabledButton: {
     opacity: 0.7,
   },
   saveButtonText: {
     color: "#FFFFFF",
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: "800",
   },
   cancelButton: {
@@ -481,6 +748,7 @@ const styles = StyleSheet.create({
   cancelText: {
     color: "#64748B",
     fontWeight: "700",
+    fontSize: 12,
   },
   listHeader: {
     flexDirection: "row",
@@ -489,90 +757,187 @@ const styles = StyleSheet.create({
     marginTop: 28,
     marginBottom: 15,
   },
-  count: {
+  listSubtitle: {
+    color: "#94A3B8",
+    fontSize: 10,
+    marginTop: 5,
+  },
+  countBadge: {
+    minWidth: 34,
+    height: 34,
+    borderRadius: 11,
+    backgroundColor: "#E8F0FF",
+    justifyContent: "center",
+    alignItems: "center",
+    paddingHorizontal: 8,
+  },
+  countText: {
     color: "#2563EB",
-    fontSize: 12,
-    fontWeight: "700",
+    fontSize: 13,
+    fontWeight: "800",
   },
   loader: {
     marginTop: 30,
   },
   emptyCard: {
     backgroundColor: "#FFFFFF",
-    borderRadius: 15,
+    borderRadius: 18,
     padding: 25,
     alignItems: "center",
+    borderWidth: 1,
+    borderColor: "#EEF2F7",
   },
-  emptyIcon: {
-    fontSize: 35,
+  emptyIconBox: {
+    width: 58,
+    height: 58,
+    borderRadius: 18,
+    backgroundColor: "#E8F0FF",
+    justifyContent: "center",
+    alignItems: "center",
   },
   emptyTitle: {
     color: "#172554",
     fontSize: 16,
     fontWeight: "800",
-    marginTop: 12,
+    marginTop: 13,
   },
   emptyText: {
     color: "#64748B",
-    fontSize: 13,
+    fontSize: 12,
     textAlign: "center",
     marginTop: 7,
+    lineHeight: 19,
   },
   assignmentCard: {
     backgroundColor: "#FFFFFF",
-    padding: 16,
-    borderRadius: 15,
+    padding: 15,
+    borderRadius: 18,
     marginBottom: 12,
+    borderWidth: 1,
+    borderColor: "#EEF2F7",
     elevation: 2,
+    shadowColor: "#64748B",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 5,
+  },
+  assignmentTop: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+  },
+  assignmentIcon: {
+    width: 43,
+    height: 43,
+    borderRadius: 13,
+    backgroundColor: "#E8F0FF",
+    justifyContent: "center",
+    alignItems: "center",
   },
   assignmentInfo: {
-    marginBottom: 15,
+    flex: 1,
   },
   assignmentTitle: {
     color: "#172554",
-    fontSize: 16,
+    fontSize: 13,
     fontWeight: "800",
   },
   subject: {
-    color: "#2563EB",
-    fontSize: 13,
+    color: "#64748B",
+    fontSize: 11,
     fontWeight: "600",
     marginTop: 5,
   },
+  statusBadge: {
+    paddingHorizontal: 9,
+    paddingVertical: 6,
+    borderRadius: 8,
+  },
+  pendingBadge: {
+    backgroundColor: "#FFF4E5",
+  },
+  completedBadge: {
+    backgroundColor: "#E6F8EF",
+  },
+  statusBadgeText: {
+    fontSize: 9,
+    fontWeight: "800",
+  },
+  pendingBadgeText: {
+    color: "#D97706",
+  },
+  completedBadgeText: {
+    color: "#16A36A",
+  },
+  assignmentDetails: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    marginTop: 14,
+  },
   dueDate: {
-    color: "#EA580C",
-    fontSize: 12,
-    marginTop: 7,
+    color: "#D97706",
+    fontSize: 11,
+    fontWeight: "600",
   },
   description: {
     color: "#64748B",
-    fontSize: 13,
-    marginTop: 8,
+    fontSize: 12,
+    marginTop: 10,
+    lineHeight: 18,
+  },
+  cardDivider: {
+    height: 1,
+    backgroundColor: "#F1F5F9",
+    marginVertical: 13,
   },
   actions: {
     flexDirection: "row",
-    gap: 10,
+    gap: 7,
+  },
+  completeButton: {
+    flex: 1.4,
+    backgroundColor: "#E0F2FE",
+    paddingVertical: 10,
+    borderRadius: 9,
+    alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "row",
+    gap: 5,
+  },
+  completeText: {
+    color: "#0369A1",
+    fontSize: 10,
+    fontWeight: "800",
   },
   editButton: {
     flex: 1,
     backgroundColor: "#DBEAFE",
-    padding: 10,
+    paddingVertical: 10,
     borderRadius: 9,
     alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "row",
+    gap: 4,
   },
   editText: {
     color: "#1D4ED8",
-    fontWeight: "700",
+    fontSize: 10,
+    fontWeight: "800",
   },
   deleteButton: {
     flex: 1,
     backgroundColor: "#FEE2E2",
-    padding: 10,
+    paddingVertical: 10,
     borderRadius: 9,
     alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "row",
+    gap: 4,
   },
   deleteText: {
     color: "#DC2626",
-    fontWeight: "700",
+    fontSize: 10,
+    fontWeight: "800",
   },
 });
