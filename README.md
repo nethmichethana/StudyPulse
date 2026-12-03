@@ -1,56 +1,162 @@
-# Welcome to your Expo app 👋
+# StudyPulse – Smart Student Academic Companion
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+StudyPulse is a cross-platform mobile application designed to help students manage their academic activities, track assignment deadlines, and monitor their study progress.
 
-## Get started
+The application provides a simple and user-friendly interface where students can organize assignments and manage their academic tasks efficiently.
 
-1. Install dependencies
+## Features
 
-   ```bash
-   npm install
-   ```
+- **User Authentication** – Register, Login, and Logout using Firebase Authentication.
+- **Dashboard** – View total assignments, pending tasks, completed tasks, and study progress.
+- **Assignment Management** – Create, view, update, and delete assignments.
+- **Task Status Management** – Track assignments as Pending or Completed.
+- **Calendar** – View assignment deadlines in chronological order.
+- **Profile Management** – View student account information.
+- **Real-time Data** – Retrieve assignment updates from Cloud Firestore.
+- **Data Persistence** – Keep student data stored in Firebase Firestore.
+- **Bottom Tab Navigation** – Navigate between Dashboard, Tasks, Calendar, and Profile.
 
-2. Start the app
+## Technologies Used
 
-   ```bash
-   npx expo start
-   ```
+| Technology | Purpose |
+|---|---|
+| React Native | Mobile application development |
+| Expo SDK 58 | Cross-platform development |
+| TypeScript | Type-safe development |
+| Expo Router | Application navigation |
+| Firebase Authentication | User authentication |
+| Cloud Firestore | Cloud database |
+| React Context API | Global authentication state |
+| AsyncStorage | Authentication session persistence |
+| Ionicons | Application icons |
 
-In the output, you'll find options to open the app in a
+## Application Screens
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+1. Login Screen
+2. Registration Screen
+3. Dashboard Screen
+4. Tasks Screen
+5. Calendar Screen
+6. Profile Screen
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Installation and Setup
 
-## Get a fresh project
+### Prerequisites
 
-When you're ready, run:
+Make sure you have installed:
+
+- Node.js
+- npm
+- Visual Studio Code
+- Expo Go (for testing on an Android device)
+
+### 1. Clone the Repository
 
 ```bash
-npm run reset-project
+git clone https://github.com/nethmichethana/StudyPulse.git
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+### 2. Navigate to the Project Folder
 
-### Other setup steps
+```bash
+cd StudyPulse
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### 3. Install Dependencies
 
-## Learn more
+```bash
+npm install
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+### 4. Configure Firebase
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Create a Firebase project using the [Firebase Console](https://console.firebase.google.com/).
 
-## Join the community
+Enable the following services:
 
-Join our community of developers creating universal apps.
+- Firebase Authentication – Email/Password
+- Cloud Firestore
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Register a Firebase Web App and obtain its configuration.
+
+Add your own Firebase configuration to:
+
+- `src/config/firebase.ts`
+- `src/config/firebase.web.ts`
+
+Do not publish private service-account credentials or other sensitive configuration files.
+
+Configure Firestore security rules to ensure that authenticated users can access only their own assignment documents.
+
+### 5. Start the Application
+
+```bash
+npx expo start
+```
+
+Scan the QR code using Expo Go to run the application on your Android device.
+
+## Android APK
+
+The final Android APK build is available through Expo EAS:
+
+[Download / View StudyPulse Android Build](https://expo.dev/accounts/chethi_ekanayaka/projects/StudyPulse/builds/43148827-40b4-4823-82c0-531b13ce466b)
+
+## Project Structure
+
+```text
+StudyPulse/
+│
+├── assets/
+├── scripts/
+├── src/
+│   ├── app/
+│   │   ├── (auth)/
+│   │   ├── (tabs)/
+│   │   │   ├── index.tsx
+│   │   │   ├── explore.tsx
+│   │   │   ├── calendar.tsx
+│   │   │   └── profile.tsx
+│   │   └── _layout.tsx
+│   │
+│   ├── components/
+│   ├── config/
+│   │   ├── firebase.ts
+│   │   └── firebase.web.ts
+│   └── context/
+│       └── AuthContext.tsx
+│
+├── app.json
+├── eas.json
+├── package.json
+└── README.md
+```
+
+## Testing
+
+The application was tested on an Android device.
+
+The following functionalities were tested:
+
+- User registration and login
+- Dashboard data display
+- Assignment creation
+- Assignment editing
+- Assignment deletion
+- Assignment status updates
+- Calendar deadline display
+- Profile information display
+- Logout and login
+- Data persistence after reopening the application
+
+## Developer
+
+**Project Name:** StudyPulse
+
+**Repository:** https://github.com/nethmichethana/StudyPulse
+
+**Version:** 1.0.0
+
+---
+
+Developed as a cross-platform mobile application project for the Advanced Mobile Development (AMD) module.
