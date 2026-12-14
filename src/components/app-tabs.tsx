@@ -8,7 +8,7 @@ export default function AppTabs() {
   const colors = {
     background: isDark ? "#0F172A" : "#FFFFFF",
     active: isDark ? "#60A5FA" : "#2563EB",
-    inactive: isDark ? "#94A3B8" : "#94A3B8",
+    inactive: isDark ? "#94A3B8" : "#64748B",
     border: isDark ? "#334155" : "#E2E8F0",
   };
 
@@ -25,25 +25,27 @@ export default function AppTabs() {
 
         tabBarStyle: {
           backgroundColor: colors.background,
-          height: 76,
+          height: 82,
           paddingBottom: 8,
-          paddingTop: 8,
+          paddingTop: 7,
           borderTopWidth: 1,
           borderTopColor: colors.border,
           elevation: 8,
         },
 
         tabBarLabelStyle: {
-          fontSize: 10,
+          fontSize: 11,
           fontWeight: "600",
           textAlign: "center",
           includeFontPadding: false,
+          width: "100%",
         },
 
         tabBarItemStyle: {
           flex: 1,
-          minWidth: 0,
-          paddingHorizontal: 0,
+          justifyContent: "center",
+          alignItems: "center",
+          paddingHorizontal: 2,
         },
 
         tabBarAllowFontScaling: false,

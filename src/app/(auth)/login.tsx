@@ -50,7 +50,7 @@ export default function LoginScreen() {
 
     try {
       setSubmitting(true);
-      await login(email, password);
+      await login(email.trim(), password);
       Alert.alert("Success", "Login successful!");
       router.replace("/(tabs)");
     } catch (error: any) {
@@ -65,7 +65,10 @@ export default function LoginScreen() {
 
   const handleForgotPassword = async () => {
     if (!email.trim()) {
-      Alert.alert("Email Required", "Please enter your email address first.");
+      Alert.alert(
+        "Email Required",
+        "Please enter your email address first."
+      );
       return;
     }
 
@@ -114,35 +117,54 @@ export default function LoginScreen() {
                 { backgroundColor: colors.logoBackground },
               ]}
             >
-              <Text style={styles.logoEmoji}>📚</Text>
+              <Text allowFontScaling={false} style={styles.logoEmoji}>
+                📚
+              </Text>
             </View>
 
-            <Text style={[styles.logo, { color: colors.text }]}>
+            <Text
+              allowFontScaling={false}
+              style={[styles.logo, { color: colors.text }]}
+            >
               Study<Text style={{ color: colors.primary }}>Pulse.</Text>
             </Text>
 
-            <Text style={[styles.tagline, { color: colors.muted }]}>
+            <Text
+              allowFontScaling={false}
+              style={[styles.tagline, { color: colors.muted }]}
+            >
               Your Academic Companion
             </Text>
           </View>
 
           {/* Welcome */}
           <View style={styles.welcome}>
-            <Text style={[styles.title, { color: colors.text }]}>
+            <Text
+              allowFontScaling={false}
+              style={[styles.title, { color: colors.text }]}
+            >
               Welcome Back!
             </Text>
-            <Text style={[styles.subtitle, { color: colors.muted }]}>
+
+            <Text
+              allowFontScaling={false}
+              style={[styles.subtitle, { color: colors.muted }]}
+            >
               Login to continue your learning journey.
             </Text>
           </View>
 
           {/* Email */}
           <View style={styles.inputGroup}>
-            <Text style={[styles.label, { color: colors.secondary }]}>
+            <Text
+              allowFontScaling={false}
+              style={[styles.label, { color: colors.secondary }]}
+            >
               Email Address
             </Text>
 
             <TextInput
+              allowFontScaling={false}
               style={[
                 styles.input,
                 {
@@ -163,7 +185,10 @@ export default function LoginScreen() {
 
           {/* Password */}
           <View style={styles.inputGroup}>
-            <Text style={[styles.label, { color: colors.secondary }]}>
+            <Text
+              allowFontScaling={false}
+              style={[styles.label, { color: colors.secondary }]}
+            >
               Password
             </Text>
 
@@ -177,6 +202,7 @@ export default function LoginScreen() {
               ]}
             >
               <TextInput
+                allowFontScaling={false}
                 style={[styles.passwordInput, { color: colors.text }]}
                 placeholder="Enter your password"
                 placeholderTextColor={colors.muted}
@@ -189,7 +215,10 @@ export default function LoginScreen() {
                 onPress={() => setShowPassword(!showPassword)}
                 hitSlop={10}
               >
-                <Text style={[styles.showPassword, { color: colors.primary }]}>
+                <Text
+                  allowFontScaling={false}
+                  style={[styles.showPassword, { color: colors.primary }]}
+                >
                   {showPassword ? "Hide" : "Show"}
                 </Text>
               </Pressable>
@@ -199,6 +228,7 @@ export default function LoginScreen() {
           {/* Forgot Password */}
           <View style={styles.forgotContainer}>
             <Pressable
+              style={styles.forgotButton}
               onPress={handleForgotPassword}
               disabled={resetting}
               hitSlop={10}
@@ -206,7 +236,10 @@ export default function LoginScreen() {
               {resetting ? (
                 <ActivityIndicator color={colors.primary} />
               ) : (
-                <Text style={[styles.forgotText, { color: colors.primary }]}>
+                <Text
+                  allowFontScaling={false}
+                  style={[styles.forgotText, { color: colors.primary }]}
+                >
                   Forgot Password?
                 </Text>
               )}
@@ -222,19 +255,30 @@ export default function LoginScreen() {
             {submitting ? (
               <ActivityIndicator color="#FFFFFF" />
             ) : (
-              <Text style={styles.loginButtonText}>Login</Text>
+              <Text
+                allowFontScaling={false}
+                style={styles.loginButtonText}
+              >
+                Login
+              </Text>
             )}
           </Pressable>
 
           {/* Register Link */}
           <View style={styles.registerContainer}>
-            <Text style={[styles.registerText, { color: colors.muted }]}>
+            <Text
+              allowFontScaling={false}
+              style={[styles.registerText, { color: colors.muted }]}
+            >
               Don't have an account?
             </Text>
 
             <Link href="/(auth)/register" asChild>
               <Pressable hitSlop={8}>
-                <Text style={[styles.registerLink, { color: colors.primary }]}>
+                <Text
+                  allowFontScaling={false}
+                  style={[styles.registerLink, { color: colors.primary }]}
+                >
                   Register
                 </Text>
               </Pressable>
@@ -242,7 +286,10 @@ export default function LoginScreen() {
           </View>
 
           {/* Footer */}
-          <Text style={[styles.footer, { color: colors.muted }]}>
+          <Text
+            allowFontScaling={false}
+            style={[styles.footer, { color: colors.muted }]}
+          >
             Study smart. Achieve more.
           </Text>
         </ScrollView>
@@ -258,7 +305,7 @@ const styles = StyleSheet.create({
 
   content: {
     flexGrow: 1,
-    paddingHorizontal: 25,
+    paddingHorizontal: 20,
     paddingTop: 35,
     paddingBottom: 25,
   },
@@ -266,6 +313,7 @@ const styles = StyleSheet.create({
   logoContainer: {
     alignItems: "center",
     marginBottom: 45,
+    width: "100%",
   },
 
   logoIcon: {
@@ -289,10 +337,14 @@ const styles = StyleSheet.create({
   tagline: {
     fontSize: 13,
     marginTop: 5,
+    width: "100%",
+    textAlign: "center",
+    flexShrink: 0,
   },
 
   welcome: {
     marginBottom: 30,
+    width: "100%",
   },
 
   title: {
@@ -303,10 +355,13 @@ const styles = StyleSheet.create({
   subtitle: {
     fontSize: 14,
     marginTop: 8,
+    width: "100%",
+    flexShrink: 0,
   },
 
   inputGroup: {
     marginBottom: 20,
+    width: "100%",
   },
 
   label: {
@@ -321,6 +376,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     paddingHorizontal: 15,
     fontSize: 14,
+    width: "100%",
   },
 
   passwordContainer: {
@@ -330,6 +386,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 15,
+    width: "100%",
   },
 
   passwordInput: {
@@ -349,11 +406,20 @@ const styles = StyleSheet.create({
     marginBottom: 25,
   },
 
+  forgotButton: {
+    minWidth: 125,
+    minHeight: 35,
+    alignItems: "flex-end",
+    justifyContent: "center",
+    paddingHorizontal: 2,
+  },
+
   forgotText: {
     fontSize: 13,
-    fontWeight: "600",
+    fontWeight: "700",
     flexShrink: 0,
-    includeFontPadding: false,
+    includeFontPadding: true,
+    textAlign: "right",
   },
 
   loginButton: {
@@ -363,6 +429,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     elevation: 3,
+    width: "100%",
   },
 
   loginButtonText: {
@@ -372,30 +439,35 @@ const styles = StyleSheet.create({
   },
 
   registerContainer: {
+    width: "100%",
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
-    flexWrap: "nowrap",
+    flexWrap: "wrap",
     marginTop: 27,
-    gap: 5,
+    columnGap: 7,
+    rowGap: 5,
   },
 
   registerText: {
     fontSize: 13,
-    flexShrink: 1,
-    includeFontPadding: false,
+    flexShrink: 0,
+    includeFontPadding: true,
+    textAlign: "center",
   },
 
   registerLink: {
     fontWeight: "800",
     fontSize: 13,
     flexShrink: 0,
-    includeFontPadding: false,
+    includeFontPadding: true,
   },
 
   footer: {
+    width: "100%",
     textAlign: "center",
     fontSize: 12,
     marginTop: 45,
+    flexShrink: 0,
   },
 });

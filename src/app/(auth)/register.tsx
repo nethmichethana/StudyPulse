@@ -1,22 +1,21 @@
-
-import React, { useState } from "react";
-import {
-  View,
-  Text,
-  TextInput,
-  Pressable,
-  StyleSheet,
-  ScrollView,
-  KeyboardAvoidingView,
-  Platform,
-  StatusBar,
-  Alert,
-  ActivityIndicator,
-} from "react-native";
-import { Link } from "expo-router";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { useAuth } from "@/context/AuthContext";
 import { useTheme } from "@/context/ThemeContext";
+import { Link } from "expo-router";
+import { useState } from "react";
+import {
+  ActivityIndicator,
+  Alert,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function RegisterScreen() {
   const [name, setName] = useState("");
@@ -47,7 +46,7 @@ export default function RegisterScreen() {
     if (password.length < 6) {
       Alert.alert(
         "Weak Password",
-        "Password must contain at least 6 characters."
+        "Password must contain at least 6 characters.",
       );
       return;
     }
@@ -82,10 +81,7 @@ export default function RegisterScreen() {
 
   return (
     <SafeAreaView
-      style={[
-        styles.container,
-        { backgroundColor: colors.background },
-      ]}
+      style={[styles.container, { backgroundColor: colors.background }]}
     >
       <StatusBar
         barStyle={isDark ? "light-content" : "dark-content"}
@@ -210,19 +206,14 @@ export default function RegisterScreen() {
 
           {/* Register Button */}
           <Pressable
-            style={[
-              styles.registerButton,
-              loading && { opacity: 0.7 },
-            ]}
+            style={[styles.registerButton, loading && { opacity: 0.7 }]}
             onPress={handleRegister}
             disabled={loading}
           >
             {loading ? (
               <ActivityIndicator color="#FFFFFF" />
             ) : (
-              <Text style={styles.registerButtonText}>
-                Create Account
-              </Text>
+              <Text style={styles.registerButtonText}>Create Account</Text>
             )}
           </Pressable>
 
