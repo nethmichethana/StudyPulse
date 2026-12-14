@@ -4,9 +4,11 @@ import { useEffect } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 
 import { AuthProvider, useAuth } from '@/context/AuthContext';
+import { ThemeProvider, useTheme } from '@/context/ThemeContext';
 
 function RootNavigator() {
   const { user, loading } = useAuth();
+  const { isDark } = useTheme();
 
   const segments = useSegments();
   const router = useRouter();
@@ -30,10 +32,13 @@ function RootNavigator() {
           flex: 1,
           justifyContent: 'center',
           alignItems: 'center',
-          backgroundColor: '#F8FAFC',
+          backgroundColor: isDark ? '#0F172A' : '#F8FAFC',
         }}
       >
-        <ActivityIndicator size="large" color="#2563EB" />
+        <ActivityIndicator
+          size="large"
+          color={isDark ? '#60A5FA' : '#2563EB'}
+        />
       </View>
     );
   }
@@ -50,7 +55,9 @@ function RootNavigator() {
 export default function RootLayout() {
   return (
     <AuthProvider>
-      <RootNavigator />
+      <ThemeProvider>
+        <RootNavigator />
+      </ThemeProvider>
     </AuthProvider>
   );
 }
