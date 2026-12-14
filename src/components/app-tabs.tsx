@@ -1,39 +1,52 @@
-
-import { Tabs } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons } from "@expo/vector-icons";
+import { Tabs } from "expo-router";
 
 export default function AppTabs() {
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#2563EB',
-        tabBarInactiveTintColor: '#94A3B8',
+
+        tabBarActiveTintColor: "#2563EB",
+        tabBarInactiveTintColor: "#94A3B8",
+
         tabBarShowLabel: true,
+        tabBarLabelPosition: "below-icon",
 
         tabBarStyle: {
-          backgroundColor: '#FFFFFF',
-          height: 72,
+          backgroundColor: "#FFFFFF",
+          height: 76,
           paddingBottom: 8,
           paddingTop: 8,
           borderTopWidth: 1,
-          borderTopColor: '#E2E8F0',
+          borderTopColor: "#E2E8F0",
           elevation: 8,
         },
 
         tabBarLabelStyle: {
-          fontSize: 11,
-          fontWeight: '600',
+          fontSize: 10,
+          fontWeight: "600",
+          textAlign: "center",
+          includeFontPadding: false,
         },
+
+        tabBarItemStyle: {
+          flex: 1,
+          minWidth: 0,
+          paddingHorizontal: 0,
+        },
+
+        tabBarAllowFontScaling: false,
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
+          title: "Home",
+          tabBarLabel: "Home",
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
-              name={focused ? 'home' : 'home-outline'}
+              name={focused ? "home" : "home-outline"}
               size={size}
               color={color}
             />
@@ -44,10 +57,11 @@ export default function AppTabs() {
       <Tabs.Screen
         name="explore"
         options={{
-          title: 'Tasks',
+          title: "Tasks",
+          tabBarLabel: "Tasks",
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
-              name={focused ? 'clipboard' : 'clipboard-outline'}
+              name={focused ? "clipboard" : "clipboard-outline"}
               size={size}
               color={color}
             />
@@ -58,10 +72,11 @@ export default function AppTabs() {
       <Tabs.Screen
         name="calendar"
         options={{
-          title: 'Calendar',
+          title: "Calendar",
+          tabBarLabel: "Calendar",
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
-              name={focused ? 'calendar' : 'calendar-outline'}
+              name={focused ? "calendar" : "calendar-outline"}
               size={size}
               color={color}
             />
@@ -72,10 +87,11 @@ export default function AppTabs() {
       <Tabs.Screen
         name="profile"
         options={{
-          title: 'Profile',
+          title: "Profile",
+          tabBarLabel: "Profile",
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
-              name={focused ? 'person' : 'person-outline'}
+              name={focused ? "person" : "person-outline"}
               size={size}
               color={color}
             />

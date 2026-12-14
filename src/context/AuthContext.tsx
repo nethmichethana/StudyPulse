@@ -10,7 +10,7 @@ import React, {
 import {
   User,
   onAuthStateChanged,
-  createUserWithEmailAndPassword,
+  createUserWithEmailAndPassword, 
   signInWithEmailAndPassword,
   signOut,
   updateProfile,
