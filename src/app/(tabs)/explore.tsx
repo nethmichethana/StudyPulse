@@ -9,6 +9,7 @@ import {
   Text,
   TextInput,
   View,
+  StatusBar,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -27,6 +28,7 @@ import {
 
 import { db } from "@/config/firebase";
 import { useAuth } from "@/context/AuthContext";
+import { useTheme } from "@/context/ThemeContext";
 
 interface Assignment {
   id: string;
@@ -40,6 +42,28 @@ interface Assignment {
 
 export default function AssignmentScreen() {
   const { user } = useAuth();
+  const { isDark } = useTheme();
+
+  const colors = {
+    background: isDark ? "#0F172A" : "#F5F7FC",
+    surface: isDark ? "#1E293B" : "#FFFFFF",
+    text: isDark ? "#F8FAFC" : "#172554",
+    muted: isDark ? "#94A3B8" : "#64748B",
+    secondary: isDark ? "#CBD5E1" : "#475569",
+    border: isDark ? "#334155" : "#EEF2F7",
+    inputBackground: isDark ? "#0F172A" : "#F8FAFC",
+    inputBorder: isDark ? "#475569" : "#E2E8F0",
+    primary: isDark ? "#60A5FA" : "#2563EB",
+    softBlue: isDark ? "#263B5B" : "#E8F0FF",
+    pending: "#D97706",
+    pendingBackground: isDark ? "#49351D" : "#FFF4E5",
+    completed: "#16A36A",
+    completedBackground: isDark ? "#153D32" : "#E6F8EF",
+    cardDivider: isDark ? "#334155" : "#F1F5F9",
+    completeBackground: isDark ? "#16415A" : "#E0F2FE",
+    editBackground: isDark ? "#263B5B" : "#DBEAFE",
+    deleteBackground: isDark ? "#3B1D25" : "#FEE2E2",
+  };
 
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [title, setTitle] = useState("");
@@ -61,7 +85,7 @@ export default function AssignmentScreen() {
 
     const assignmentsQuery = query(
       collection(db, "assignments"),
-      where("userId", "==", user.uid),
+      where("userId", "==", user.uid)
     );
 
     const unsubscribe = onSnapshot(
@@ -79,7 +103,7 @@ export default function AssignmentScreen() {
         console.log("Assignment loading error:", error);
         Alert.alert("Error", "Could not load assignments.");
         setLoading(false);
-      },
+      }
     );
 
     return unsubscribe;
@@ -105,7 +129,7 @@ export default function AssignmentScreen() {
     if (!title.trim() || !subject.trim() || !dueDate.trim()) {
       Alert.alert(
         "Missing Details",
-        "Please enter the title, subject and due date.",
+        "Please enter the title, subject and due date."
       );
       return;
     }
@@ -193,18 +217,25 @@ export default function AssignmentScreen() {
             }
           },
         },
-      ],
+      ]
     );
   };
 
   const completedCount = assignments.filter(
-    (item) => item.status === "Completed",
+    (item) => item.status === "Completed"
   ).length;
 
   const pendingCount = assignments.length - completedCount;
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: colors.background }]}
+    >
+      <StatusBar
+        barStyle={isDark ? "light-content" : "dark-content"}
+        backgroundColor={colors.background}
+      />
+
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
@@ -213,63 +244,75 @@ export default function AssignmentScreen() {
         {/* Header */}
         <View style={styles.header}>
           <View>
-            <Text style={styles.logo}>
-              Study<Text style={styles.logoBlue}>Pulse.</Text>
+            <Text style={[styles.logo, { color: colors.text }]}>
+              Study<Text style={{ color: colors.primary }}>Pulse.</Text>
             </Text>
-            <Text style={styles.subtitle}>MANAGE YOUR ACADEMIC TASKS</Text>
+            <Text style={[styles.subtitle, { color: colors.muted }]}>
+              MANAGE YOUR ACADEMIC TASKS
+            </Text>
           </View>
 
-          <View style={styles.headerIcon}>
-            <Ionicons name="clipboard-outline" size={25} color="#2563EB" />
+          <View style={[styles.headerIcon, { backgroundColor: colors.softBlue }]}>
+            <Ionicons name="clipboard-outline" size={25} color={colors.primary} />
           </View>
         </View>
 
         {/* Page Introduction */}
         <View style={styles.intro}>
-          <Text style={styles.pageTitle}>My Tasks</Text>
-          <Text style={styles.pageDescription}>
+          <Text style={[styles.pageTitle, { color: colors.text }]}>
+            My Tasks
+          </Text>
+          <Text style={[styles.pageDescription, { color: colors.muted }]}>
             Organize your assignments and stay productive.
           </Text>
         </View>
 
         {/* Summary */}
         <View style={styles.summaryContainer}>
-          <View style={styles.summaryCard}>
-            <Text style={styles.summaryNumber}>{assignments.length}</Text>
-            <Text style={styles.summaryLabel}>Total</Text>
+          <View style={[styles.summaryCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <Text style={[styles.summaryNumber, { color: colors.text }]}>
+              {assignments.length}
+            </Text>
+            <Text style={[styles.summaryLabel, { color: colors.muted }]}>
+              Total
+            </Text>
           </View>
 
-          <View style={styles.summaryCard}>
-            <Text style={[styles.summaryNumber, { color: "#D97706" }]}>
+          <View style={[styles.summaryCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <Text style={[styles.summaryNumber, { color: colors.pending }]}>
               {pendingCount}
             </Text>
-            <Text style={styles.summaryLabel}>Pending</Text>
+            <Text style={[styles.summaryLabel, { color: colors.muted }]}>
+              Pending
+            </Text>
           </View>
 
-          <View style={styles.summaryCard}>
-            <Text style={[styles.summaryNumber, { color: "#16A36A" }]}>
+          <View style={[styles.summaryCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <Text style={[styles.summaryNumber, { color: colors.completed }]}>
               {completedCount}
             </Text>
-            <Text style={styles.summaryLabel}>Completed</Text>
+            <Text style={[styles.summaryLabel, { color: colors.muted }]}>
+              Completed
+            </Text>
           </View>
         </View>
 
         {/* Assignment Form */}
-        <View style={styles.formCard}>
+        <View style={[styles.formCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <View style={styles.formHeading}>
-            <View style={styles.formIcon}>
+            <View style={[styles.formIcon, { backgroundColor: colors.softBlue }]}>
               <Ionicons
                 name={editingId ? "create-outline" : "add"}
                 size={23}
-                color="#2563EB"
+                color={colors.primary}
               />
             </View>
 
             <View style={{ flex: 1 }}>
-              <Text style={styles.sectionTitle}>
+              <Text style={[styles.sectionTitle, { color: colors.text }]}>
                 {editingId ? "Edit Assignment" : "New Assignment"}
               </Text>
-              <Text style={styles.formSubtitle}>
+              <Text style={[styles.formSubtitle, { color: colors.muted }]}>
                 {editingId
                   ? "Update your assignment details"
                   : "Add a new task to your study plan"}
@@ -277,54 +320,66 @@ export default function AssignmentScreen() {
             </View>
           </View>
 
-          <Text style={styles.label}>Assignment Title *</Text>
-          <View style={styles.inputContainer}>
-            <Ionicons name="document-text-outline" size={19} color="#94A3B8" />
+          <Text style={[styles.label, { color: colors.secondary }]}>
+            Assignment Title *
+          </Text>
+          <View style={[styles.inputContainer, { backgroundColor: colors.inputBackground, borderColor: colors.inputBorder }]}>
+            <Ionicons name="document-text-outline" size={19} color={colors.muted} />
             <TextInput
-              style={styles.input}
+              style={[styles.input, { color: colors.text }]}
               placeholder="Enter assignment title"
-              placeholderTextColor="#94A3B8"
+              placeholderTextColor={colors.muted}
               value={title}
               onChangeText={setTitle}
             />
           </View>
 
-          <Text style={styles.label}>Subject *</Text>
-          <View style={styles.inputContainer}>
-            <Ionicons name="book-outline" size={19} color="#94A3B8" />
+          <Text style={[styles.label, { color: colors.secondary }]}>
+            Subject *
+          </Text>
+          <View style={[styles.inputContainer, { backgroundColor: colors.inputBackground, borderColor: colors.inputBorder }]}>
+            <Ionicons name="book-outline" size={19} color={colors.muted} />
             <TextInput
-              style={styles.input}
+              style={[styles.input, { color: colors.text }]}
               placeholder="Enter subject name"
-              placeholderTextColor="#94A3B8"
+              placeholderTextColor={colors.muted}
               value={subject}
               onChangeText={setSubject}
             />
           </View>
 
-          <Text style={styles.label}>Due Date *</Text>
-          <View style={styles.inputContainer}>
-            <Ionicons name="calendar-outline" size={19} color="#94A3B8" />
+          <Text style={[styles.label, { color: colors.secondary }]}>
+            Due Date *
+          </Text>
+          <View style={[styles.inputContainer, { backgroundColor: colors.inputBackground, borderColor: colors.inputBorder }]}>
+            <Ionicons name="calendar-outline" size={19} color={colors.muted} />
             <TextInput
-              style={styles.input}
+              style={[styles.input, { color: colors.text }]}
               placeholder="YYYY-MM-DD (e.g. 2026-12-20)"
-              placeholderTextColor="#94A3B8"
+              placeholderTextColor={colors.muted}
               value={dueDate}
               onChangeText={setDueDate}
             />
           </View>
 
-          <Text style={styles.label}>Description</Text>
-          <View style={[styles.inputContainer, styles.descriptionContainer]}>
+          <Text style={[styles.label, { color: colors.secondary }]}>
+            Description
+          </Text>
+          <View style={[
+            styles.inputContainer,
+            styles.descriptionContainer,
+            { backgroundColor: colors.inputBackground, borderColor: colors.inputBorder },
+          ]}>
             <Ionicons
               name="reader-outline"
               size={19}
-              color="#94A3B8"
+              color={colors.muted}
               style={{ marginTop: 3 }}
             />
             <TextInput
-              style={[styles.input, styles.descriptionInput]}
+              style={[styles.input, styles.descriptionInput, { color: colors.text }]}
               placeholder="Enter assignment details"
-              placeholderTextColor="#94A3B8"
+              placeholderTextColor={colors.muted}
               value={description}
               onChangeText={setDescription}
               multiline
@@ -332,24 +387,34 @@ export default function AssignmentScreen() {
             />
           </View>
 
-          <Text style={styles.label}>Assignment Status</Text>
+          <Text style={[styles.label, { color: colors.secondary }]}>
+            Assignment Status
+          </Text>
 
           <View style={styles.statusContainer}>
             <Pressable
               onPress={() => setStatus("Pending")}
               style={[
                 styles.statusOption,
-                status === "Pending" && styles.pendingSelected,
+                {
+                  backgroundColor: colors.inputBackground,
+                  borderColor: colors.inputBorder,
+                },
+                status === "Pending" && {
+                  backgroundColor: colors.pending,
+                  borderColor: colors.pending,
+                },
               ]}
             >
               <Ionicons
                 name="time-outline"
                 size={18}
-                color={status === "Pending" ? "#FFFFFF" : "#D97706"}
+                color={status === "Pending" ? "#FFFFFF" : colors.pending}
               />
               <Text
                 style={[
                   styles.statusOptionText,
+                  { color: colors.secondary },
                   status === "Pending" && styles.selectedStatusText,
                 ]}
               >
@@ -361,17 +426,25 @@ export default function AssignmentScreen() {
               onPress={() => setStatus("Completed")}
               style={[
                 styles.statusOption,
-                status === "Completed" && styles.completedSelected,
+                {
+                  backgroundColor: colors.inputBackground,
+                  borderColor: colors.inputBorder,
+                },
+                status === "Completed" && {
+                  backgroundColor: colors.completed,
+                  borderColor: colors.completed,
+                },
               ]}
             >
               <Ionicons
                 name="checkmark-circle-outline"
                 size={18}
-                color={status === "Completed" ? "#FFFFFF" : "#16A36A"}
+                color={status === "Completed" ? "#FFFFFF" : colors.completed}
               />
               <Text
                 style={[
                   styles.statusOptionText,
+                  { color: colors.secondary },
                   status === "Completed" && styles.selectedStatusText,
                 ]}
               >
@@ -403,7 +476,9 @@ export default function AssignmentScreen() {
 
           {editingId && (
             <Pressable style={styles.cancelButton} onPress={clearForm}>
-              <Text style={styles.cancelText}>Cancel Editing</Text>
+              <Text style={[styles.cancelText, { color: colors.muted }]}>
+                Cancel Editing
+              </Text>
             </Pressable>
           )}
         </View>
@@ -411,68 +486,87 @@ export default function AssignmentScreen() {
         {/* Assignment List */}
         <View style={styles.listHeader}>
           <View>
-            <Text style={styles.sectionTitle}>My Assignments</Text>
-            <Text style={styles.listSubtitle}>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>
+              My Assignments
+            </Text>
+            <Text style={[styles.listSubtitle, { color: colors.muted }]}>
               Keep track of your academic work
             </Text>
           </View>
 
-          <View style={styles.countBadge}>
-            <Text style={styles.countText}>{assignments.length}</Text>
+          <View style={[styles.countBadge, { backgroundColor: colors.softBlue }]}>
+            <Text style={[styles.countText, { color: colors.primary }]}>
+              {assignments.length}
+            </Text>
           </View>
         </View>
 
         {loading ? (
           <ActivityIndicator
             size="large"
-            color="#2563EB"
+            color={colors.primary}
             style={styles.loader}
           />
         ) : assignments.length === 0 ? (
-          <View style={styles.emptyCard}>
-            <View style={styles.emptyIconBox}>
+          <View style={[styles.emptyCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <View style={[styles.emptyIconBox, { backgroundColor: colors.softBlue }]}>
               <Ionicons
                 name="file-tray-outline"
                 size={32}
-                color="#2563EB"
+                color={colors.primary}
               />
             </View>
-            <Text style={styles.emptyTitle}>No Assignments Yet</Text>
-            <Text style={styles.emptyText}>
+            <Text style={[styles.emptyTitle, { color: colors.text }]}>
+              No Assignments Yet
+            </Text>
+            <Text style={[styles.emptyText, { color: colors.muted }]}>
               Add your first assignment using the form above.
             </Text>
           </View>
         ) : (
           assignments.map((item) => (
-            <View style={styles.assignmentCard} key={item.id}>
+            <View
+              style={[styles.assignmentCard, { backgroundColor: colors.surface, borderColor: colors.border }]}
+              key={item.id}
+            >
               <View style={styles.assignmentTop}>
-                <View style={styles.assignmentIcon}>
+                <View style={[styles.assignmentIcon, { backgroundColor: colors.softBlue }]}>
                   <Ionicons
                     name="document-text-outline"
                     size={23}
-                    color="#2563EB"
+                    color={colors.primary}
                   />
                 </View>
 
                 <View style={styles.assignmentInfo}>
-                  <Text style={styles.assignmentTitle}>{item.title}</Text>
-                  <Text style={styles.subject}>{item.subject}</Text>
+                  <Text style={[styles.assignmentTitle, { color: colors.text }]}>
+                    {item.title}
+                  </Text>
+                  <Text style={[styles.subject, { color: colors.muted }]}>
+                    {item.subject}
+                  </Text>
                 </View>
 
                 <View
                   style={[
                     styles.statusBadge,
-                    item.status === "Completed"
-                      ? styles.completedBadge
-                      : styles.pendingBadge,
+                    {
+                      backgroundColor:
+                        item.status === "Completed"
+                          ? colors.completedBackground
+                          : colors.pendingBackground,
+                    },
                   ]}
                 >
                   <Text
                     style={[
                       styles.statusBadgeText,
-                      item.status === "Completed"
-                        ? styles.completedBadgeText
-                        : styles.pendingBadgeText,
+                      {
+                        color:
+                          item.status === "Completed"
+                            ? colors.completed
+                            : colors.pending,
+                      },
                     ]}
                   >
                     {item.status || "Pending"}
@@ -484,20 +578,24 @@ export default function AssignmentScreen() {
                 <Ionicons
                   name="calendar-outline"
                   size={15}
-                  color="#D97706"
+                  color={colors.pending}
                 />
-                <Text style={styles.dueDate}>Due: {item.dueDate}</Text>
+                <Text style={[styles.dueDate, { color: colors.pending }]}>
+                  Due: {item.dueDate}
+                </Text>
               </View>
 
               {!!item.description && (
-                <Text style={styles.description}>{item.description}</Text>
+                <Text style={[styles.description, { color: colors.muted }]}>
+                  {item.description}
+                </Text>
               )}
 
-              <View style={styles.cardDivider} />
+              <View style={[styles.cardDivider, { backgroundColor: colors.cardDivider }]} />
 
               <View style={styles.actions}>
                 <Pressable
-                  style={styles.completeButton}
+                  style={[styles.completeButton, { backgroundColor: colors.completeBackground }]}
                   onPress={() => handleToggleStatus(item)}
                 >
                   <Ionicons
@@ -515,7 +613,7 @@ export default function AssignmentScreen() {
                 </Pressable>
 
                 <Pressable
-                  style={styles.editButton}
+                  style={[styles.editButton, { backgroundColor: colors.editBackground }]}
                   onPress={() => handleEdit(item)}
                 >
                   <Ionicons name="create-outline" size={17} color="#1D4ED8" />
@@ -523,7 +621,7 @@ export default function AssignmentScreen() {
                 </Pressable>
 
                 <Pressable
-                  style={styles.deleteButton}
+                  style={[styles.deleteButton, { backgroundColor: colors.deleteBackground }]}
                   onPress={() => handleDelete(item.id)}
                 >
                   <Ionicons name="trash-outline" size={17} color="#DC2626" />
@@ -543,7 +641,6 @@ export default function AssignmentScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F5F7FC",
   },
   content: {
     paddingHorizontal: 20,
@@ -559,14 +656,9 @@ const styles = StyleSheet.create({
   logo: {
     fontSize: 25,
     fontWeight: "800",
-    color: "#172554",
     letterSpacing: -0.8,
   },
-  logoBlue: {
-    color: "#2563EB",
-  },
   subtitle: {
-    color: "#94A3B8",
     fontSize: 9,
     fontWeight: "700",
     letterSpacing: 1.2,
@@ -576,7 +668,6 @@ const styles = StyleSheet.create({
     width: 45,
     height: 45,
     borderRadius: 15,
-    backgroundColor: "#E8F0FF",
     justifyContent: "center",
     alignItems: "center",
   },
@@ -586,12 +677,10 @@ const styles = StyleSheet.create({
   pageTitle: {
     fontSize: 26,
     fontWeight: "800",
-    color: "#172554",
     letterSpacing: -0.6,
   },
   pageDescription: {
     fontSize: 12,
-    color: "#64748B",
     marginTop: 6,
   },
   summaryContainer: {
@@ -601,31 +690,25 @@ const styles = StyleSheet.create({
   },
   summaryCard: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
     paddingVertical: 14,
     borderRadius: 16,
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#EEF2F7",
     elevation: 2,
   },
   summaryNumber: {
     fontSize: 23,
     fontWeight: "800",
-    color: "#172554",
   },
   summaryLabel: {
     fontSize: 10,
-    color: "#64748B",
     fontWeight: "600",
     marginTop: 4,
   },
   formCard: {
-    backgroundColor: "#FFFFFF",
     padding: 18,
     borderRadius: 21,
     borderWidth: 1,
-    borderColor: "#EEF2F7",
     elevation: 3,
     shadowColor: "#64748B",
     shadowOffset: { width: 0, height: 3 },
@@ -642,24 +725,20 @@ const styles = StyleSheet.create({
     width: 43,
     height: 43,
     borderRadius: 14,
-    backgroundColor: "#E8F0FF",
     justifyContent: "center",
     alignItems: "center",
   },
   sectionTitle: {
     fontSize: 18,
     fontWeight: "800",
-    color: "#172554",
   },
   formSubtitle: {
     fontSize: 10,
-    color: "#94A3B8",
     marginTop: 4,
   },
   label: {
     fontSize: 12,
     fontWeight: "700",
-    color: "#334155",
     marginTop: 16,
     marginBottom: 8,
   },
@@ -668,9 +747,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
-    backgroundColor: "#F8FAFC",
     borderWidth: 1,
-    borderColor: "#E2E8F0",
     borderRadius: 12,
     paddingHorizontal: 13,
   },
@@ -678,7 +755,6 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 48,
     fontSize: 13,
-    color: "#172554",
     paddingVertical: 0,
   },
   descriptionContainer: {
@@ -698,26 +774,15 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: 45,
     borderRadius: 11,
-    backgroundColor: "#F8FAFC",
     borderWidth: 1,
-    borderColor: "#E2E8F0",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 7,
   },
-  pendingSelected: {
-    backgroundColor: "#D97706",
-    borderColor: "#D97706",
-  },
-  completedSelected: {
-    backgroundColor: "#16A36A",
-    borderColor: "#16A36A",
-  },
   statusOptionText: {
     fontSize: 12,
     fontWeight: "700",
-    color: "#475569",
   },
   selectedStatusText: {
     color: "#FFFFFF",
@@ -746,7 +811,6 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   cancelText: {
-    color: "#64748B",
     fontWeight: "700",
     fontSize: 12,
   },
@@ -758,7 +822,6 @@ const styles = StyleSheet.create({
     marginBottom: 15,
   },
   listSubtitle: {
-    color: "#94A3B8",
     fontSize: 10,
     marginTop: 5,
   },
@@ -766,13 +829,11 @@ const styles = StyleSheet.create({
     minWidth: 34,
     height: 34,
     borderRadius: 11,
-    backgroundColor: "#E8F0FF",
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: 8,
   },
   countText: {
-    color: "#2563EB",
     fontSize: 13,
     fontWeight: "800",
   },
@@ -780,41 +841,34 @@ const styles = StyleSheet.create({
     marginTop: 30,
   },
   emptyCard: {
-    backgroundColor: "#FFFFFF",
     borderRadius: 18,
     padding: 25,
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#EEF2F7",
   },
   emptyIconBox: {
     width: 58,
     height: 58,
     borderRadius: 18,
-    backgroundColor: "#E8F0FF",
     justifyContent: "center",
     alignItems: "center",
   },
   emptyTitle: {
-    color: "#172554",
     fontSize: 16,
     fontWeight: "800",
     marginTop: 13,
   },
   emptyText: {
-    color: "#64748B",
     fontSize: 12,
     textAlign: "center",
     marginTop: 7,
     lineHeight: 19,
   },
   assignmentCard: {
-    backgroundColor: "#FFFFFF",
     padding: 15,
     borderRadius: 18,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: "#EEF2F7",
     elevation: 2,
     shadowColor: "#64748B",
     shadowOffset: { width: 0, height: 2 },
@@ -830,7 +884,6 @@ const styles = StyleSheet.create({
     width: 43,
     height: 43,
     borderRadius: 13,
-    backgroundColor: "#E8F0FF",
     justifyContent: "center",
     alignItems: "center",
   },
@@ -838,12 +891,10 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   assignmentTitle: {
-    color: "#172554",
     fontSize: 13,
     fontWeight: "800",
   },
   subject: {
-    color: "#64748B",
     fontSize: 11,
     fontWeight: "600",
     marginTop: 5,
@@ -853,21 +904,9 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 8,
   },
-  pendingBadge: {
-    backgroundColor: "#FFF4E5",
-  },
-  completedBadge: {
-    backgroundColor: "#E6F8EF",
-  },
   statusBadgeText: {
     fontSize: 9,
     fontWeight: "800",
-  },
-  pendingBadgeText: {
-    color: "#D97706",
-  },
-  completedBadgeText: {
-    color: "#16A36A",
   },
   assignmentDetails: {
     flexDirection: "row",
@@ -876,19 +915,16 @@ const styles = StyleSheet.create({
     marginTop: 14,
   },
   dueDate: {
-    color: "#D97706",
     fontSize: 11,
     fontWeight: "600",
   },
   description: {
-    color: "#64748B",
     fontSize: 12,
     marginTop: 10,
     lineHeight: 18,
   },
   cardDivider: {
     height: 1,
-    backgroundColor: "#F1F5F9",
     marginVertical: 13,
   },
   actions: {
@@ -897,7 +933,6 @@ const styles = StyleSheet.create({
   },
   completeButton: {
     flex: 1.4,
-    backgroundColor: "#E0F2FE",
     paddingVertical: 10,
     borderRadius: 9,
     alignItems: "center",
@@ -912,7 +947,6 @@ const styles = StyleSheet.create({
   },
   editButton: {
     flex: 1,
-    backgroundColor: "#DBEAFE",
     paddingVertical: 10,
     borderRadius: 9,
     alignItems: "center",
@@ -927,7 +961,6 @@ const styles = StyleSheet.create({
   },
   deleteButton: {
     flex: 1,
-    backgroundColor: "#FEE2E2",
     paddingVertical: 10,
     borderRadius: 9,
     alignItems: "center",
