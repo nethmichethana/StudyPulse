@@ -1,25 +1,36 @@
+
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
+import { useTheme } from "@/context/ThemeContext";
 
 export default function AppTabs() {
+  const { isDark } = useTheme();
+
+  const colors = {
+    background: isDark ? "#0F172A" : "#FFFFFF",
+    active: isDark ? "#60A5FA" : "#2563EB",
+    inactive: isDark ? "#94A3B8" : "#94A3B8",
+    border: isDark ? "#334155" : "#E2E8F0",
+  };
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
 
-        tabBarActiveTintColor: "#2563EB",
-        tabBarInactiveTintColor: "#94A3B8",
+        tabBarActiveTintColor: colors.active,
+        tabBarInactiveTintColor: colors.inactive,
 
         tabBarShowLabel: true,
         tabBarLabelPosition: "below-icon",
 
         tabBarStyle: {
-          backgroundColor: "#FFFFFF",
+          backgroundColor: colors.background,
           height: 76,
           paddingBottom: 8,
           paddingTop: 8,
           borderTopWidth: 1,
-          borderTopColor: "#E2E8F0",
+          borderTopColor: colors.border,
           elevation: 8,
         },
 
