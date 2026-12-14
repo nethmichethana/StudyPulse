@@ -1,3 +1,4 @@
+
 import { useAuth } from "@/context/AuthContext";
 import { useTheme } from "@/context/ThemeContext";
 import { Ionicons } from "@expo/vector-icons";
@@ -14,6 +15,25 @@ import { SafeAreaView } from "react-native-safe-area-context";
 export default function ProfileScreen() {
   const { user, logout } = useAuth();
   const { isDark, toggleTheme } = useTheme();
+
+  const colors = {
+    background: isDark ? "#0F172A" : "#F5F7FC",
+    surface: isDark ? "#1E293B" : "#FFFFFF",
+    text: isDark ? "#F8FAFC" : "#172554",
+    muted: isDark ? "#94A3B8" : "#64748B",
+    border: isDark ? "#334155" : "#EEF2F7",
+    primary: isDark ? "#60A5FA" : "#2563EB",
+    softPrimary: isDark ? "#263B5B" : "#E8F0FF",
+    softGray: isDark ? "#334155" : "#F1F5F9",
+    greenBg: isDark ? "#153D32" : "#E6F8EF",
+    greenText: "#16A36A",
+    orangeBg: isDark ? "#49351D" : "#FFF4E5",
+    orangeText: "#D97706",
+    redBg: isDark ? "#3B1D25" : "#FEECEC",
+    redBorder: isDark ? "#7F1D1D" : "#FECACA",
+    redSoft: isDark ? "#57212A" : "#FEE2E2",
+    redText: "#DC2626",
+  };
 
   const handleLogout = () => {
     Alert.alert("Logout", "Are you sure you want to logout?", [
@@ -37,7 +57,9 @@ export default function ProfileScreen() {
   const initial = studentName.charAt(0).toUpperCase();
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: colors.background }]}
+    >
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
@@ -45,130 +67,176 @@ export default function ProfileScreen() {
         {/* Header */}
         <View style={styles.header}>
           <View>
-            <Text style={styles.logo}>
-              Study<Text style={styles.logoBlue}>Pulse.</Text>
+            <Text style={[styles.logo, { color: colors.text }]}>
+              Study<Text style={{ color: colors.primary }}>Pulse.</Text>
             </Text>
-            <Text style={styles.headerSubtitle}>YOUR ACADEMIC COMPANION</Text>
+            <Text style={[styles.headerSubtitle, { color: colors.muted }]}>
+              YOUR ACADEMIC COMPANION
+            </Text>
           </View>
 
-          <View style={styles.headerIcon}>
-            <Ionicons name="person-outline" size={25} color="#2563EB" />
+          <View style={[styles.headerIcon, { backgroundColor: colors.softPrimary }]}>
+            <Ionicons name="person-outline" size={25} color={colors.primary} />
           </View>
         </View>
 
         {/* Page Introduction */}
         <View style={styles.intro}>
-          <Text style={styles.heading}>My Profile</Text>
-          <Text style={styles.subtitle}>
+          <Text style={[styles.heading, { color: colors.text }]}>
+            My Profile
+          </Text>
+          <Text style={[styles.subtitle, { color: colors.muted }]}>
             Manage your student account and preferences.
           </Text>
         </View>
 
         {/* Profile Card */}
-        <View style={styles.profileCard}>
+        <View
+          style={[
+            styles.profileCard,
+            {
+              backgroundColor: colors.surface,
+              borderColor: colors.border,
+            },
+          ]}
+        >
           <View style={styles.avatarContainer}>
-            <View style={styles.avatar}>
-              <Text style={styles.avatarText}>{initial}</Text>
+            <View
+              style={[
+                styles.avatar,
+                {
+                  backgroundColor: colors.softPrimary,
+                  borderColor: colors.border,
+                },
+              ]}
+            >
+              <Text style={[styles.avatarText, { color: colors.primary }]}>
+                {initial}
+              </Text>
             </View>
 
-            <View style={styles.onlineIndicator} />
+            <View
+              style={[
+                styles.onlineIndicator,
+                { borderColor: colors.surface },
+              ]}
+            />
           </View>
 
-          <Text style={styles.name}>{studentName}</Text>
-          <Text style={styles.email}>{email}</Text>
+          <Text style={[styles.name, { color: colors.text }]}>
+            {studentName}
+          </Text>
+          <Text style={[styles.email, { color: colors.muted }]}>
+            {email}
+          </Text>
 
-          <View style={styles.studentBadge}>
-            <Ionicons name="school-outline" size={14} color="#2563EB" />
-            <Text style={styles.studentBadgeText}>Student Account</Text>
+          <View
+            style={[
+              styles.studentBadge,
+              { backgroundColor: colors.softPrimary },
+            ]}
+          >
+            <Ionicons name="school-outline" size={14} color={colors.primary} />
+            <Text style={[styles.studentBadgeText, { color: colors.primary }]}>
+              Student Account
+            </Text>
           </View>
 
-          <View style={styles.divider} />
+          <View style={[styles.divider, { backgroundColor: colors.border }]} />
 
+          {/* Account Type */}
           <View style={styles.infoRow}>
             <View style={styles.infoLeft}>
-              <View style={[styles.infoIcon, { backgroundColor: "#E8F0FF" }]}>
-                <Ionicons name="person-outline" size={19} color="#2563EB" />
+              <View
+                style={[styles.infoIcon, { backgroundColor: colors.softPrimary }]}
+              >
+                <Ionicons name="person-outline" size={19} color={colors.primary} />
               </View>
-              <Text style={styles.infoLabel}>Account Type</Text>
+              <Text style={[styles.infoLabel, { color: colors.muted }]}>
+                Account Type
+              </Text>
             </View>
-            <Text style={styles.infoValue}>Student</Text>
+            <Text style={[styles.infoValue, { color: colors.text }]}>
+              Student
+            </Text>
           </View>
 
+          {/* Account Status */}
           <View style={styles.infoRow}>
             <View style={styles.infoLeft}>
-              <View style={[styles.infoIcon, { backgroundColor: "#E6F8EF" }]}>
+              <View
+                style={[styles.infoIcon, { backgroundColor: colors.greenBg }]}
+              >
                 <Ionicons
                   name="shield-checkmark-outline"
                   size={19}
-                  color="#16A36A"
+                  color={colors.greenText}
                 />
               </View>
-              <Text style={styles.infoLabel}>Account Status</Text>
+              <Text style={[styles.infoLabel, { color: colors.muted }]}>
+                Account Status
+              </Text>
             </View>
-            <View style={styles.activeBadge}>
-              <Text style={styles.activeText}>Active</Text>
+            <View style={[styles.activeBadge, { backgroundColor: colors.greenBg }]}>
+              <Text style={[styles.activeText, { color: colors.greenText }]}>
+                Active
+              </Text>
             </View>
           </View>
 
+          {/* Application */}
           <View style={styles.infoRow}>
             <View style={styles.infoLeft}>
-              <View style={[styles.infoIcon, { backgroundColor: "#FFF4E5" }]}>
-                <Ionicons name="apps-outline" size={19} color="#D97706" />
+              <View
+                style={[styles.infoIcon, { backgroundColor: colors.orangeBg }]}
+              >
+                <Ionicons name="apps-outline" size={19} color={colors.orangeText} />
               </View>
-              <Text style={styles.infoLabel}>Application</Text>
+              <Text style={[styles.infoLabel, { color: colors.muted }]}>
+                Application
+              </Text>
             </View>
-            <Text style={styles.infoValue}>StudyPulse</Text>
+            <Text style={[styles.infoValue, { color: colors.text }]}>
+              StudyPulse
+            </Text>
           </View>
         </View>
 
         {/* Appearance Settings */}
-        <Text
-          style={[
-            styles.sectionTitle,
-            { color: isDark ? "#F8FAFC" : "#172554" },
-          ]}
-        >
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>
           Appearance
         </Text>
 
         <Pressable
           onPress={toggleTheme}
-          style={{
-            backgroundColor: isDark ? "#1E293B" : "#FFFFFF",
-            padding: 18,
-            borderRadius: 16,
-            borderWidth: 1,
-            borderColor: isDark ? "#334155" : "#EEF2F7",
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
+          style={({ pressed }) => [
+            styles.themeCard,
+            {
+              backgroundColor: colors.surface,
+              borderColor: colors.border,
+              opacity: pressed ? 0.8 : 1,
+            },
+          ]}
         >
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-            <Ionicons
-              name={isDark ? "moon" : "sunny"}
-              size={24}
-              color={isDark ? "#FACC15" : "#2563EB"}
-            />
+          <View style={styles.themeLeft}>
+            <View
+              style={[
+                styles.themeIcon,
+                { backgroundColor: colors.softPrimary },
+              ]}
+            >
+              <Ionicons
+                name={isDark ? "moon" : "sunny"}
+                size={23}
+                color={isDark ? "#FACC15" : colors.primary}
+              />
+            </View>
 
-            <View>
-              <Text
-                style={{
-                  color: isDark ? "#F8FAFC" : "#172554",
-                  fontSize: 14,
-                  fontWeight: "800",
-                }}
-              >
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.themeTitle, { color: colors.text }]}>
                 {isDark ? "Dark Mode" : "Light Mode"}
               </Text>
-
-              <Text
-                style={{
-                  color: isDark ? "#94A3B8" : "#64748B",
-                  fontSize: 11,
-                  marginTop: 4,
-                }}
-              >
+              <Text style={[styles.themeDescription, { color: colors.muted }]}>
                 Tap to switch theme
               </Text>
             </View>
@@ -177,27 +245,43 @@ export default function ProfileScreen() {
           <Ionicons
             name="swap-horizontal"
             size={22}
-            color={isDark ? "#60A5FA" : "#2563EB"}
+            color={colors.primary}
           />
         </Pressable>
 
         {/* App Information */}
-        <Text style={styles.sectionTitle}>About Application</Text>
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>
+          About Application
+        </Text>
 
-        <View style={styles.aboutCard}>
+        <View
+          style={[
+            styles.aboutCard,
+            {
+              backgroundColor: colors.surface,
+              borderColor: colors.border,
+            },
+          ]}
+        >
           <View style={styles.aboutIcon}>
             <Ionicons name="school" size={25} color="#FFFFFF" />
           </View>
 
           <View style={styles.aboutInfo}>
-            <Text style={styles.aboutTitle}>StudyPulse</Text>
-            <Text style={styles.aboutDescription}>
+            <Text style={[styles.aboutTitle, { color: colors.text }]}>
+              StudyPulse
+            </Text>
+            <Text style={[styles.aboutDescription, { color: colors.muted }]}>
               Your smart student academic companion.
             </Text>
           </View>
 
-          <View style={styles.versionBadge}>
-            <Text style={styles.versionText}>v1.0.0</Text>
+          <View
+            style={[styles.versionBadge, { backgroundColor: colors.softGray }]}
+          >
+            <Text style={[styles.versionText, { color: colors.muted }]}>
+              v1.0.0
+            </Text>
           </View>
         </View>
 
@@ -205,22 +289,46 @@ export default function ProfileScreen() {
         <Pressable
           style={({ pressed }) => [
             styles.logoutButton,
-            pressed && { opacity: 0.75 },
+            {
+              backgroundColor: colors.redBg,
+              borderColor: colors.redBorder,
+              opacity: pressed ? 0.75 : 1,
+            },
           ]}
           onPress={handleLogout}
         >
-          <View style={styles.logoutIcon}>
-            <Ionicons name="log-out-outline" size={21} color="#DC2626" />
+          <View
+            style={[
+              styles.logoutIcon,
+              { backgroundColor: colors.redSoft },
+            ]}
+          >
+            <Ionicons
+              name="log-out-outline"
+              size={21}
+              color={colors.redText}
+            />
           </View>
 
-          <Text style={styles.logoutText}>Logout</Text>
+          <Text style={[styles.logoutText, { color: colors.redText }]}>
+            Logout
+          </Text>
 
-          <Ionicons name="chevron-forward" size={19} color="#DC2626" />
+          <Ionicons
+            name="chevron-forward"
+            size={19}
+            color={colors.redText}
+          />
         </Pressable>
 
-        <Text style={styles.footer}>Made for students, built for success.</Text>
+        {/* Footer */}
+        <Text style={[styles.footer, { color: colors.muted }]}>
+          Made for students, built for success.
+        </Text>
 
-        <Text style={styles.version}>StudyPulse v1.0.0</Text>
+        <Text style={[styles.version, { color: colors.muted }]}>
+          StudyPulse v1.0.0
+        </Text>
       </ScrollView>
     </SafeAreaView>
   );
@@ -229,7 +337,6 @@ export default function ProfileScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F5F7FC",
   },
   content: {
     paddingHorizontal: 20,
@@ -245,15 +352,10 @@ const styles = StyleSheet.create({
   logo: {
     fontSize: 25,
     fontWeight: "800",
-    color: "#172554",
     letterSpacing: -0.8,
-  },
-  logoBlue: {
-    color: "#2563EB",
   },
   headerSubtitle: {
     fontSize: 9,
-    color: "#94A3B8",
     fontWeight: "700",
     letterSpacing: 1.2,
     marginTop: 4,
@@ -262,7 +364,6 @@ const styles = StyleSheet.create({
     width: 45,
     height: 45,
     borderRadius: 15,
-    backgroundColor: "#E8F0FF",
     justifyContent: "center",
     alignItems: "center",
   },
@@ -272,21 +373,17 @@ const styles = StyleSheet.create({
   heading: {
     fontSize: 26,
     fontWeight: "800",
-    color: "#172554",
     letterSpacing: -0.6,
   },
   subtitle: {
-    color: "#64748B",
     fontSize: 12,
     marginTop: 6,
   },
   profileCard: {
-    backgroundColor: "#FFFFFF",
     padding: 22,
     borderRadius: 21,
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#EEF2F7",
     elevation: 3,
     shadowColor: "#64748B",
     shadowOffset: { width: 0, height: 3 },
@@ -300,16 +397,13 @@ const styles = StyleSheet.create({
     width: 88,
     height: 88,
     borderRadius: 29,
-    backgroundColor: "#DBEAFE",
     justifyContent: "center",
     alignItems: "center",
     borderWidth: 4,
-    borderColor: "#EFF6FF",
   },
   avatarText: {
     fontSize: 35,
     fontWeight: "800",
-    color: "#2563EB",
   },
   onlineIndicator: {
     position: "absolute",
@@ -318,39 +412,33 @@ const styles = StyleSheet.create({
     borderRadius: 9,
     backgroundColor: "#16A36A",
     borderWidth: 3,
-    borderColor: "#FFFFFF",
     bottom: 2,
     right: 1,
   },
   name: {
     fontSize: 21,
     fontWeight: "800",
-    color: "#172554",
     marginTop: 15,
   },
   email: {
     fontSize: 12,
-    color: "#64748B",
     marginTop: 6,
   },
   studentBadge: {
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
-    backgroundColor: "#E8F0FF",
     paddingHorizontal: 12,
     paddingVertical: 7,
     borderRadius: 9,
     marginTop: 13,
   },
   studentBadgeText: {
-    color: "#2563EB",
     fontSize: 11,
     fontWeight: "700",
   },
   divider: {
     height: 1,
-    backgroundColor: "#EEF2F7",
     width: "100%",
     marginVertical: 21,
   },
@@ -374,41 +462,63 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   infoLabel: {
-    color: "#64748B",
     fontSize: 12,
     fontWeight: "600",
   },
   infoValue: {
-    color: "#172554",
     fontWeight: "800",
     fontSize: 12,
   },
   activeBadge: {
-    backgroundColor: "#E6F8EF",
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 8,
   },
   activeText: {
-    color: "#16A36A",
     fontWeight: "800",
     fontSize: 10,
   },
   sectionTitle: {
-    color: "#172554",
     fontSize: 18,
     fontWeight: "800",
     marginTop: 27,
     marginBottom: 13,
   },
+  themeCard: {
+    padding: 16,
+    borderRadius: 16,
+    borderWidth: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  themeLeft: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    flex: 1,
+  },
+  themeIcon: {
+    width: 43,
+    height: 43,
+    borderRadius: 13,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  themeTitle: {
+    fontSize: 14,
+    fontWeight: "800",
+  },
+  themeDescription: {
+    fontSize: 11,
+    marginTop: 4,
+  },
   aboutCard: {
-    backgroundColor: "#FFFFFF",
     borderRadius: 17,
     padding: 15,
     flexDirection: "row",
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#EEF2F7",
     elevation: 2,
   },
   aboutIcon: {
@@ -425,59 +535,49 @@ const styles = StyleSheet.create({
   },
   aboutTitle: {
     fontSize: 14,
-    color: "#172554",
     fontWeight: "800",
   },
   aboutDescription: {
     fontSize: 10,
-    color: "#94A3B8",
     marginTop: 4,
   },
   versionBadge: {
-    backgroundColor: "#F1F5F9",
     paddingHorizontal: 9,
     paddingVertical: 6,
     borderRadius: 8,
   },
   versionText: {
     fontSize: 10,
-    color: "#64748B",
     fontWeight: "700",
   },
   logoutButton: {
-    backgroundColor: "#FEECEC",
     padding: 15,
     borderRadius: 14,
     flexDirection: "row",
     alignItems: "center",
     marginTop: 23,
     borderWidth: 1,
-    borderColor: "#FECACA",
   },
   logoutIcon: {
     width: 37,
     height: 37,
     borderRadius: 11,
-    backgroundColor: "#FEE2E2",
     justifyContent: "center",
     alignItems: "center",
   },
   logoutText: {
     flex: 1,
-    color: "#DC2626",
     fontWeight: "800",
     fontSize: 14,
     marginLeft: 12,
   },
   footer: {
     textAlign: "center",
-    color: "#64748B",
     fontSize: 11,
     marginTop: 26,
   },
   version: {
     textAlign: "center",
-    color: "#94A3B8",
     marginTop: 7,
     fontSize: 10,
   },
