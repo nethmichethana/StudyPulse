@@ -1,5 +1,7 @@
+
 import { db } from "@/config/firebase";
 import { useAuth } from "@/context/AuthContext";
+import { useTheme } from "@/context/ThemeContext";
 import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useState } from "react";
 
@@ -29,6 +31,28 @@ interface Assignment {
 
 export default function HomeScreen() {
   const { user, logout } = useAuth();
+  const { isDark } = useTheme();
+
+  const colors = {
+    background: isDark ? "#0F172A" : "#F5F7FC",
+    surface: isDark ? "#1E293B" : "#FFFFFF",
+    text: isDark ? "#F8FAFC" : "#172554",
+    muted: isDark ? "#94A3B8" : "#64748B",
+    secondary: isDark ? "#64748B" : "#94A3B8",
+    border: isDark ? "#334155" : "#EEF2F7",
+    primary: isDark ? "#60A5FA" : "#2563EB",
+    softPrimary: isDark ? "#263B5B" : "#E8F0FF",
+    softOrange: isDark ? "#49351D" : "#FFF4E5",
+    orange: "#EA8A16",
+    orangeText: isDark ? "#FBBF24" : "#D97706",
+    softGreen: isDark ? "#153D32" : "#E6F8EF",
+    green: "#16A36A",
+    progressCard: isDark ? "#172554" : "#1E40AF",
+    progressTrack: isDark ? "#475569" : "#FFFFFF35",
+    danger: "#DC2626",
+    dangerBg: isDark ? "#3B1D25" : "#FEECEC",
+    dangerBorder: isDark ? "#7F1D1D" : "#FECACA",
+  };
 
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [loadingAssignments, setLoadingAssignments] = useState(true);
@@ -105,8 +129,13 @@ export default function HomeScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="#F5F7FC" />
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: colors.background }]}
+    >
+      <StatusBar
+        barStyle={isDark ? "light-content" : "dark-content"}
+        backgroundColor={colors.background}
+      />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -115,38 +144,77 @@ export default function HomeScreen() {
         {/* Header */}
         <View style={styles.header}>
           <View>
-            <Text style={styles.logo}>
-              Study<Text style={styles.logoBlue}>Pulse.</Text>
+            <Text style={[styles.logo, { color: colors.text }]}>
+              Study<Text style={{ color: colors.primary }}>Pulse.</Text>
             </Text>
-            <Text style={styles.subtitle}>YOUR ACADEMIC COMPANION</Text>
+            <Text style={[styles.subtitle, { color: colors.secondary }]}>
+              YOUR ACADEMIC COMPANION
+            </Text>
           </View>
 
           <View style={styles.headerActions}>
-            <Pressable style={styles.logoutButton} onPress={handleLogout}>
-              <Ionicons name="log-out-outline" size={19} color="#DC2626" />
+            <Pressable
+              style={[
+                styles.logoutButton,
+                {
+                  backgroundColor: colors.dangerBg,
+                  borderColor: colors.dangerBorder,
+                },
+              ]}
+              onPress={handleLogout}
+            >
+              <Ionicons
+                name="log-out-outline"
+                size={19}
+                color={colors.danger}
+              />
             </Pressable>
 
-            <View style={styles.avatar}>
-              <Text style={styles.avatarText}>{initial}</Text>
+            <View
+              style={[
+                styles.avatar,
+                { backgroundColor: colors.softPrimary },
+              ]}
+            >
+              <Text style={[styles.avatarText, { color: colors.primary }]}>
+                {initial}
+              </Text>
             </View>
           </View>
         </View>
 
         {/* Welcome */}
         <View style={styles.welcome}>
-          <View>
-            <Text style={styles.greeting}>Hello, {studentName} 👋</Text>
-            <Text style={styles.welcomeDescription}>
+          <View style={{ flex: 1 }}>
+            <Text style={[styles.greeting, { color: colors.text }]}>
+              Hello, {studentName} 👋
+            </Text>
+            <Text style={[styles.welcomeDescription, { color: colors.muted }]}>
               Ready to make today productive?
             </Text>
           </View>
-          <View style={styles.welcomeIcon}>
-            <Ionicons name="school-outline" size={28} color="#2563EB" />
+
+          <View
+            style={[
+              styles.welcomeIcon,
+              { backgroundColor: colors.softPrimary },
+            ]}
+          >
+            <Ionicons
+              name="school-outline"
+              size={28}
+              color={colors.primary}
+            />
           </View>
         </View>
 
         {/* Progress Card */}
-        <View style={styles.progressCard}>
+        <View
+          style={[
+            styles.progressCard,
+            { backgroundColor: colors.progressCard },
+          ]}
+        >
           <View style={styles.progressTop}>
             <View>
               <Text style={styles.progressLabel}>YOUR STUDY PROGRESS</Text>
@@ -163,8 +231,18 @@ export default function HomeScreen() {
             <Text style={styles.progressCaption}>Completed</Text>
           </View>
 
-          <View style={styles.progressBackground}>
-            <View style={[styles.progressFill, { width: `${progress}%` }]} />
+          <View
+            style={[
+              styles.progressBackground,
+              { backgroundColor: colors.progressTrack },
+            ]}
+          >
+            <View
+              style={[
+                styles.progressFill,
+                { width: `${progress}%` },
+              ]}
+            />
           </View>
 
           <Text style={styles.progressDescription}>
@@ -175,58 +253,120 @@ export default function HomeScreen() {
         {/* Overview */}
         <View style={styles.sectionHeader}>
           <View>
-            <Text style={styles.sectionTitle}>Overview</Text>
-            <Text style={styles.sectionSubtitle}>Your academic summary</Text>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>
+              Overview
+            </Text>
+            <Text style={[styles.sectionSubtitle, { color: colors.muted }]}>
+              Your academic summary
+            </Text>
           </View>
         </View>
 
         <View style={styles.statsContainer}>
-          <View style={styles.statCard}>
-            <View style={[styles.statIconBox, { backgroundColor: "#E8F0FF" }]}>
-              <Ionicons name="book-outline" size={21} color="#2563EB" />
+          {/* Total Tasks */}
+          <View
+            style={[
+              styles.statCard,
+              {
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+              },
+            ]}
+          >
+            <View
+              style={[
+                styles.statIconBox,
+                { backgroundColor: colors.softPrimary },
+              ]}
+            >
+              <Ionicons name="book-outline" size={21} color={colors.primary} />
             </View>
-            <Text style={styles.statNumber}>
+
+            <Text style={[styles.statNumber, { color: colors.text }]}>
               {totalTasks.toString().padStart(2, "0")}
             </Text>
-            <Text style={styles.statLabel}>Total Tasks</Text>
+            <Text style={[styles.statLabel, { color: colors.muted }]}>
+              Total Tasks
+            </Text>
           </View>
 
-          <View style={styles.statCard}>
-            <View style={[styles.statIconBox, { backgroundColor: "#FFF4E5" }]}>
-              <Ionicons name="time-outline" size={21} color="#EA8A16" />
+          {/* Pending */}
+          <View
+            style={[
+              styles.statCard,
+              {
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+              },
+            ]}
+          >
+            <View
+              style={[
+                styles.statIconBox,
+                { backgroundColor: colors.softOrange },
+              ]}
+            >
+              <Ionicons name="time-outline" size={21} color={colors.orange} />
             </View>
-            <Text style={styles.statNumber}>
+
+            <Text style={[styles.statNumber, { color: colors.text }]}>
               {pendingTasks.toString().padStart(2, "0")}
             </Text>
-            <Text style={styles.statLabel}>Pending</Text>
+            <Text style={[styles.statLabel, { color: colors.muted }]}>
+              Pending
+            </Text>
           </View>
 
-          <View style={styles.statCard}>
-            <View style={[styles.statIconBox, { backgroundColor: "#E6F8EF" }]}>
+          {/* Completed */}
+          <View
+            style={[
+              styles.statCard,
+              {
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+              },
+            ]}
+          >
+            <View
+              style={[
+                styles.statIconBox,
+                { backgroundColor: colors.softGreen },
+              ]}
+            >
               <Ionicons
                 name="checkmark-circle-outline"
                 size={21}
-                color="#16A36A"
+                color={colors.green}
               />
             </View>
-            <Text style={styles.statNumber}>
+
+            <Text style={[styles.statNumber, { color: colors.text }]}>
               {completedTasks.toString().padStart(2, "0")}
             </Text>
-            <Text style={styles.statLabel}>Completed</Text>
+            <Text style={[styles.statLabel, { color: colors.muted }]}>
+              Completed
+            </Text>
           </View>
         </View>
 
         {/* Upcoming Assignments */}
         <View style={styles.sectionHeader}>
           <View>
-            <Text style={styles.sectionTitle}>Upcoming Tasks</Text>
-            <Text style={styles.sectionSubtitle}>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>
+              Upcoming Tasks
+            </Text>
+            <Text style={[styles.sectionSubtitle, { color: colors.muted }]}>
               Stay on top of your deadlines
             </Text>
           </View>
 
-          <View style={styles.taskCount}>
-            <Text style={styles.taskCountText}>
+          <View
+            style={[
+              styles.taskCount,
+              { backgroundColor: colors.softPrimary },
+            ]}
+          >
+            <Text style={[styles.taskCountText, { color: colors.primary }]}>
               {upcomingAssignments.length}
             </Text>
           </View>
@@ -235,47 +375,99 @@ export default function HomeScreen() {
         {loadingAssignments ? (
           <ActivityIndicator
             size="large"
-            color="#2563EB"
+            color={colors.primary}
             style={{ marginTop: 25 }}
           />
         ) : upcomingAssignments.length === 0 ? (
-          <View style={styles.emptyCard}>
-            <View style={styles.emptyIcon}>
+          <View
+            style={[
+              styles.emptyCard,
+              {
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+              },
+            ]}
+          >
+            <View
+              style={[
+                styles.emptyIcon,
+                { backgroundColor: colors.softPrimary },
+              ]}
+            >
               <Ionicons
                 name="calendar-clear-outline"
                 size={30}
-                color="#2563EB"
+                color={colors.primary}
               />
             </View>
-            <Text style={styles.emptyTitle}>All caught up!</Text>
-            <Text style={styles.emptyDescription}>
+
+            <Text style={[styles.emptyTitle, { color: colors.text }]}>
+              All caught up!
+            </Text>
+            <Text style={[styles.emptyDescription, { color: colors.muted }]}>
               You don't have any pending assignments right now.
             </Text>
           </View>
         ) : (
           upcomingAssignments.map((item) => (
-            <View style={styles.assignmentCard} key={item.id}>
-              <View style={styles.assignmentIcon}>
+            <View
+              style={[
+                styles.assignmentCard,
+                {
+                  backgroundColor: colors.surface,
+                  borderColor: colors.border,
+                },
+              ]}
+              key={item.id}
+            >
+              <View
+                style={[
+                  styles.assignmentIcon,
+                  { backgroundColor: colors.softPrimary },
+                ]}
+              >
                 <Ionicons
                   name="document-text-outline"
                   size={23}
-                  color="#2563EB"
+                  color={colors.primary}
                 />
               </View>
 
               <View style={styles.assignmentInfo}>
-                <Text style={styles.assignmentName} numberOfLines={1}>
+                <Text
+                  style={[styles.assignmentName, { color: colors.text }]}
+                  numberOfLines={1}
+                >
                   {item.title}
                 </Text>
-                <Text style={styles.assignmentSubject}>{item.subject}</Text>
+
+                <Text
+                  style={[styles.assignmentSubject, { color: colors.muted }]}
+                >
+                  {item.subject}
+                </Text>
+
                 <View style={styles.dueDateRow}>
-                  <Ionicons name="calendar-outline" size={13} color="#EA8A16" />
-                  <Text style={styles.dueDate}>Due: {item.dueDate}</Text>
+                  <Ionicons
+                    name="calendar-outline"
+                    size={13}
+                    color={colors.orange}
+                  />
+                  <Text style={[styles.dueDate, { color: colors.orangeText }]}>
+                    Due: {item.dueDate}
+                  </Text>
                 </View>
               </View>
 
-              <View style={styles.pendingBadge}>
-                <Text style={styles.pendingText}>Pending</Text>
+              <View
+                style={[
+                  styles.pendingBadge,
+                  { backgroundColor: colors.softOrange },
+                ]}
+              >
+                <Text style={[styles.pendingText, { color: colors.orangeText }]}>
+                  Pending
+                </Text>
               </View>
             </View>
           ))
@@ -290,7 +482,6 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F5F7FC",
   },
   scrollContent: {
     paddingBottom: 15,
@@ -306,15 +497,10 @@ const styles = StyleSheet.create({
   logo: {
     fontSize: 25,
     fontWeight: "800",
-    color: "#172554",
     letterSpacing: -0.8,
-  },
-  logoBlue: {
-    color: "#2563EB",
   },
   subtitle: {
     fontSize: 9,
-    color: "#94A3B8",
     fontWeight: "700",
     letterSpacing: 1.3,
     marginTop: 4,
@@ -328,7 +514,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 13,
-    backgroundColor: "#FEECEC",
+    borderWidth: 1,
     justifyContent: "center",
     alignItems: "center",
   },
@@ -336,14 +522,12 @@ const styles = StyleSheet.create({
     width: 42,
     height: 42,
     borderRadius: 15,
-    backgroundColor: "#DBEAFE",
     justifyContent: "center",
     alignItems: "center",
   },
   avatarText: {
     fontSize: 18,
     fontWeight: "800",
-    color: "#2563EB",
   },
   welcome: {
     marginHorizontal: 20,
@@ -356,27 +540,24 @@ const styles = StyleSheet.create({
   greeting: {
     fontSize: 23,
     fontWeight: "800",
-    color: "#172554",
     letterSpacing: -0.6,
   },
   welcomeDescription: {
     fontSize: 13,
-    color: "#64748B",
     marginTop: 7,
   },
   welcomeIcon: {
     width: 52,
     height: 52,
     borderRadius: 17,
-    backgroundColor: "#E8F0FF",
     justifyContent: "center",
     alignItems: "center",
+    marginLeft: 10,
   },
   progressCard: {
     marginHorizontal: 20,
     padding: 21,
     borderRadius: 22,
-    backgroundColor: "#1E40AF",
     elevation: 5,
     shadowColor: "#1E40AF",
     shadowOffset: { width: 0, height: 5 },
@@ -425,7 +606,6 @@ const styles = StyleSheet.create({
   },
   progressBackground: {
     height: 9,
-    backgroundColor: "#FFFFFF35",
     borderRadius: 10,
     marginTop: 12,
     overflow: "hidden",
@@ -449,12 +629,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   sectionTitle: {
-    color: "#172554",
     fontSize: 19,
     fontWeight: "800",
   },
   sectionSubtitle: {
-    color: "#94A3B8",
     fontSize: 11,
     marginTop: 4,
   },
@@ -465,12 +643,10 @@ const styles = StyleSheet.create({
   },
   statCard: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
     paddingVertical: 15,
     borderRadius: 18,
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#EEF2F7",
     elevation: 2,
     shadowColor: "#64748B",
     shadowOffset: { width: 0, height: 2 },
@@ -487,30 +663,25 @@ const styles = StyleSheet.create({
   statNumber: {
     fontSize: 22,
     fontWeight: "800",
-    color: "#172554",
     marginTop: 10,
   },
   statLabel: {
     fontSize: 10,
     fontWeight: "600",
-    color: "#64748B",
     marginTop: 4,
   },
   taskCount: {
     width: 29,
     height: 29,
     borderRadius: 10,
-    backgroundColor: "#E8F0FF",
     justifyContent: "center",
     alignItems: "center",
   },
   taskCountText: {
     fontSize: 12,
     fontWeight: "800",
-    color: "#2563EB",
   },
   assignmentCard: {
-    backgroundColor: "#FFFFFF",
     marginHorizontal: 20,
     marginBottom: 11,
     padding: 14,
@@ -518,7 +689,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#EEF2F7",
     elevation: 2,
     shadowColor: "#64748B",
     shadowOffset: { width: 0, height: 2 },
@@ -528,7 +698,6 @@ const styles = StyleSheet.create({
   assignmentIcon: {
     width: 45,
     height: 45,
-    backgroundColor: "#E8F0FF",
     borderRadius: 14,
     justifyContent: "center",
     alignItems: "center",
@@ -541,11 +710,9 @@ const styles = StyleSheet.create({
   assignmentName: {
     fontSize: 13,
     fontWeight: "800",
-    color: "#172554",
   },
   assignmentSubject: {
     fontSize: 11,
-    color: "#64748B",
     marginTop: 4,
   },
   dueDateRow: {
@@ -556,46 +723,38 @@ const styles = StyleSheet.create({
   },
   dueDate: {
     fontSize: 10,
-    color: "#EA8A16",
     fontWeight: "600",
   },
   pendingBadge: {
-    backgroundColor: "#FFF4E5",
     paddingHorizontal: 9,
     paddingVertical: 6,
     borderRadius: 8,
   },
   pendingText: {
-    color: "#D97706",
     fontSize: 9,
     fontWeight: "800",
   },
   emptyCard: {
-    backgroundColor: "#FFFFFF",
     marginHorizontal: 20,
     padding: 25,
     borderRadius: 18,
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#EEF2F7",
   },
   emptyIcon: {
     width: 55,
     height: 55,
     borderRadius: 18,
-    backgroundColor: "#E8F0FF",
     justifyContent: "center",
     alignItems: "center",
   },
   emptyTitle: {
     fontSize: 16,
     fontWeight: "800",
-    color: "#172554",
     marginTop: 13,
   },
   emptyDescription: {
     fontSize: 12,
-    color: "#94A3B8",
     textAlign: "center",
     marginTop: 6,
     lineHeight: 19,
