@@ -1,5 +1,7 @@
+
 import { auth } from "@/config/firebase";
 import { useAuth } from "@/context/AuthContext";
+import { useTheme } from "@/context/ThemeContext";
 import { Link, useRouter } from "expo-router";
 import { sendPasswordResetEmail } from "firebase/auth";
 import { useState } from "react";
@@ -26,7 +28,19 @@ export default function LoginScreen() {
   const [resetting, setResetting] = useState(false);
 
   const { login } = useAuth();
+  const { isDark } = useTheme();
   const router = useRouter();
+
+  const colors = {
+    background: isDark ? "#0F172A" : "#F8FAFC",
+    surface: isDark ? "#1E293B" : "#FFFFFF",
+    text: isDark ? "#F8FAFC" : "#172554",
+    secondary: isDark ? "#CBD5E1" : "#334155",
+    muted: isDark ? "#94A3B8" : "#64748B",
+    border: isDark ? "#475569" : "#E2E8F0",
+    primary: isDark ? "#60A5FA" : "#2563EB",
+    logoBackground: isDark ? "#263B5B" : "#DBEAFE",
+  };
 
   const handleLogin = async () => {
     if (!email.trim() || !password) {
@@ -42,7 +56,7 @@ export default function LoginScreen() {
     } catch (error: any) {
       Alert.alert(
         "Login Failed",
-        error.message || "Please check your email and password.",
+        error.message || "Please check your email and password."
       );
     } finally {
       setSubmitting(false);
@@ -62,12 +76,12 @@ export default function LoginScreen() {
 
       Alert.alert(
         "Password Reset Email Sent",
-        "Please check your email inbox for the password reset link.",
+        "Please check your email inbox for the password reset link."
       );
     } catch (error: any) {
       Alert.alert(
         "Password Reset Failed",
-        error.message || "Unable to send password reset email.",
+        error.message || "Unable to send password reset email."
       );
     } finally {
       setResetting(false);
@@ -75,8 +89,13 @@ export default function LoginScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="#F8FAFC" />
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: colors.background }]}
+    >
+      <StatusBar
+        barStyle={isDark ? "light-content" : "dark-content"}
+        backgroundColor={colors.background}
+      />
 
       <KeyboardAvoidingView
         style={{ flex: 1 }}
@@ -87,32 +106,53 @@ export default function LoginScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
+          {/* Logo */}
           <View style={styles.logoContainer}>
-            <View style={styles.logoIcon}>
+            <View
+              style={[
+                styles.logoIcon,
+                { backgroundColor: colors.logoBackground },
+              ]}
+            >
               <Text style={styles.logoEmoji}>📚</Text>
             </View>
 
-            <Text style={styles.logo}>
-              Study<Text style={styles.logoBlue}>Pulse.</Text>
+            <Text style={[styles.logo, { color: colors.text }]}>
+              Study<Text style={{ color: colors.primary }}>Pulse.</Text>
             </Text>
 
-            <Text style={styles.tagline}>Your Academic Companion</Text>
+            <Text style={[styles.tagline, { color: colors.muted }]}>
+              Your Academic Companion
+            </Text>
           </View>
 
+          {/* Welcome */}
           <View style={styles.welcome}>
-            <Text style={styles.title}>Welcome Back!</Text>
-            <Text style={styles.subtitle}>
+            <Text style={[styles.title, { color: colors.text }]}>
+              Welcome Back!
+            </Text>
+            <Text style={[styles.subtitle, { color: colors.muted }]}>
               Login to continue your learning journey.
             </Text>
           </View>
 
+          {/* Email */}
           <View style={styles.inputGroup}>
-            <Text style={styles.label}>Email Address</Text>
+            <Text style={[styles.label, { color: colors.secondary }]}>
+              Email Address
+            </Text>
 
             <TextInput
-              style={styles.input}
+              style={[
+                styles.input,
+                {
+                  backgroundColor: colors.surface,
+                  borderColor: colors.border,
+                  color: colors.text,
+                },
+              ]}
               placeholder="Enter your email"
-              placeholderTextColor="#94A3B8"
+              placeholderTextColor={colors.muted}
               value={email}
               onChangeText={setEmail}
               keyboardType="email-address"
@@ -121,14 +161,25 @@ export default function LoginScreen() {
             />
           </View>
 
+          {/* Password */}
           <View style={styles.inputGroup}>
-            <Text style={styles.label}>Password</Text>
+            <Text style={[styles.label, { color: colors.secondary }]}>
+              Password
+            </Text>
 
-            <View style={styles.passwordContainer}>
+            <View
+              style={[
+                styles.passwordContainer,
+                {
+                  backgroundColor: colors.surface,
+                  borderColor: colors.border,
+                },
+              ]}
+            >
               <TextInput
-                style={styles.passwordInput}
+                style={[styles.passwordInput, { color: colors.text }]}
                 placeholder="Enter your password"
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor={colors.muted}
                 value={password}
                 onChangeText={setPassword}
                 secureTextEntry={!showPassword}
@@ -138,7 +189,7 @@ export default function LoginScreen() {
                 onPress={() => setShowPassword(!showPassword)}
                 hitSlop={10}
               >
-                <Text style={styles.showPassword}>
+                <Text style={[styles.showPassword, { color: colors.primary }]}>
                   {showPassword ? "Hide" : "Show"}
                 </Text>
               </Pressable>
@@ -153,13 +204,16 @@ export default function LoginScreen() {
               hitSlop={10}
             >
               {resetting ? (
-                <ActivityIndicator color="#2563EB" />
+                <ActivityIndicator color={colors.primary} />
               ) : (
-                <Text style={styles.forgotText}>Forgot Password?</Text>
+                <Text style={[styles.forgotText, { color: colors.primary }]}>
+                  Forgot Password?
+                </Text>
               )}
             </Pressable>
           </View>
 
+          {/* Login Button */}
           <Pressable
             style={styles.loginButton}
             onPress={handleLogin}
@@ -174,16 +228,23 @@ export default function LoginScreen() {
 
           {/* Register Link */}
           <View style={styles.registerContainer}>
-            <Text style={styles.registerText}>Don't have an account?</Text>
+            <Text style={[styles.registerText, { color: colors.muted }]}>
+              Don't have an account?
+            </Text>
 
             <Link href="/(auth)/register" asChild>
               <Pressable hitSlop={8}>
-                <Text style={styles.registerLink}>Register</Text>
+                <Text style={[styles.registerLink, { color: colors.primary }]}>
+                  Register
+                </Text>
               </Pressable>
             </Link>
           </View>
 
-          <Text style={styles.footer}>Study smart. Achieve more.</Text>
+          {/* Footer */}
+          <Text style={[styles.footer, { color: colors.muted }]}>
+            Study smart. Achieve more.
+          </Text>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -193,7 +254,6 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F8FAFC",
   },
 
   content: {
@@ -212,7 +272,6 @@ const styles = StyleSheet.create({
     width: 65,
     height: 65,
     borderRadius: 20,
-    backgroundColor: "#DBEAFE",
     justifyContent: "center",
     alignItems: "center",
     marginBottom: 12,
@@ -225,15 +284,9 @@ const styles = StyleSheet.create({
   logo: {
     fontSize: 29,
     fontWeight: "800",
-    color: "#172554",
-  },
-
-  logoBlue: {
-    color: "#2563EB",
   },
 
   tagline: {
-    color: "#64748B",
     fontSize: 13,
     marginTop: 5,
   },
@@ -245,11 +298,9 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: "800",
-    color: "#172554",
   },
 
   subtitle: {
-    color: "#64748B",
     fontSize: 14,
     marginTop: 8,
   },
@@ -261,26 +312,20 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: "700",
-    color: "#334155",
     marginBottom: 9,
   },
 
   input: {
     height: 55,
-    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: "#E2E8F0",
     borderRadius: 12,
     paddingHorizontal: 15,
     fontSize: 14,
-    color: "#172554",
   },
 
   passwordContainer: {
     height: 55,
-    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: "#E2E8F0",
     borderRadius: 12,
     flexDirection: "row",
     alignItems: "center",
@@ -290,12 +335,10 @@ const styles = StyleSheet.create({
   passwordInput: {
     flex: 1,
     fontSize: 14,
-    color: "#172554",
     minWidth: 0,
   },
 
   showPassword: {
-    color: "#2563EB",
     fontWeight: "700",
     fontSize: 12,
   },
@@ -307,7 +350,6 @@ const styles = StyleSheet.create({
   },
 
   forgotText: {
-    color: "#2563EB",
     fontSize: 13,
     fontWeight: "600",
     flexShrink: 0,
@@ -339,14 +381,12 @@ const styles = StyleSheet.create({
   },
 
   registerText: {
-    color: "#64748B",
     fontSize: 13,
     flexShrink: 1,
     includeFontPadding: false,
   },
 
   registerLink: {
-    color: "#2563EB",
     fontWeight: "800",
     fontSize: 13,
     flexShrink: 0,
@@ -355,7 +395,6 @@ const styles = StyleSheet.create({
 
   footer: {
     textAlign: "center",
-    color: "#94A3B8",
     fontSize: 12,
     marginTop: 45,
   },
