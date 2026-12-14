@@ -1,19 +1,19 @@
-
+import { useAuth } from "@/context/AuthContext";
+import { useTheme } from "@/context/ThemeContext";
+import { Ionicons } from "@expo/vector-icons";
 import {
   Alert,
+  Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   View,
-  Pressable,
-  ScrollView,
 } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
-
-import { useAuth } from "@/context/AuthContext";
 
 export default function ProfileScreen() {
   const { user, logout } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
 
   const handleLogout = () => {
     Alert.alert("Logout", "Are you sure you want to logout?", [
@@ -48,9 +48,7 @@ export default function ProfileScreen() {
             <Text style={styles.logo}>
               Study<Text style={styles.logoBlue}>Pulse.</Text>
             </Text>
-            <Text style={styles.headerSubtitle}>
-              YOUR ACADEMIC COMPANION
-            </Text>
+            <Text style={styles.headerSubtitle}>YOUR ACADEMIC COMPANION</Text>
           </View>
 
           <View style={styles.headerIcon}>
@@ -123,6 +121,66 @@ export default function ProfileScreen() {
           </View>
         </View>
 
+        {/* Appearance Settings */}
+        <Text
+          style={[
+            styles.sectionTitle,
+            { color: isDark ? "#F8FAFC" : "#172554" },
+          ]}
+        >
+          Appearance
+        </Text>
+
+        <Pressable
+          onPress={toggleTheme}
+          style={{
+            backgroundColor: isDark ? "#1E293B" : "#FFFFFF",
+            padding: 18,
+            borderRadius: 16,
+            borderWidth: 1,
+            borderColor: isDark ? "#334155" : "#EEF2F7",
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+            <Ionicons
+              name={isDark ? "moon" : "sunny"}
+              size={24}
+              color={isDark ? "#FACC15" : "#2563EB"}
+            />
+
+            <View>
+              <Text
+                style={{
+                  color: isDark ? "#F8FAFC" : "#172554",
+                  fontSize: 14,
+                  fontWeight: "800",
+                }}
+              >
+                {isDark ? "Dark Mode" : "Light Mode"}
+              </Text>
+
+              <Text
+                style={{
+                  color: isDark ? "#94A3B8" : "#64748B",
+                  fontSize: 11,
+                  marginTop: 4,
+                }}
+              >
+                Tap to switch theme
+              </Text>
+            </View>
+          </View>
+
+          <Ionicons
+            name="swap-horizontal"
+            size={22}
+            color={isDark ? "#60A5FA" : "#2563EB"}
+          />
+        </Pressable>
+
         {/* App Information */}
         <Text style={styles.sectionTitle}>About Application</Text>
 
@@ -157,16 +215,10 @@ export default function ProfileScreen() {
 
           <Text style={styles.logoutText}>Logout</Text>
 
-          <Ionicons
-            name="chevron-forward"
-            size={19}
-            color="#DC2626"
-          />
+          <Ionicons name="chevron-forward" size={19} color="#DC2626" />
         </Pressable>
 
-        <Text style={styles.footer}>
-          Made for students, built for success.
-        </Text>
+        <Text style={styles.footer}>Made for students, built for success.</Text>
 
         <Text style={styles.version}>StudyPulse v1.0.0</Text>
       </ScrollView>

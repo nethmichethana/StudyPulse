@@ -1,7 +1,6 @@
-
+import { useTheme } from "@/context/ThemeContext";
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
-import { useTheme } from "@/context/ThemeContext";
 
 export default function AppTabs() {
   const { isDark } = useTheme();
